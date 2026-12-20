@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sakir Showrov — Senior CMS & Web Developer</title>
-<meta name="claude:search" content="Dark single-page portfolio for Sakir Showrov, a senior CMS and web developer. A fixed WebGL point cloud of sand and terracotta particles morphs on scroll from a browser window into a ribbed dome and then a portal. Loader counter, letter-by-letter reveals, marquees, difference-blend cursor, film-grain dots. Sections: about, experience, expertise, eight project mockups, services, contact.">
+<meta name="claude:search" content="Dark single-page portfolio for Sakir Showrov, a senior CMS and web developer. A fixed WebGL point cloud of sand and terracotta particles morphs on scroll from a browser window into a tilted gear on the right of the about section, then a ribbed dome, a ringed planet beside the case studies, and a portal. Loader counter, letter-by-letter reveals, marquees, difference-blend cursor, film-grain dots. Sections: about, experience, expertise, eight project mockups, Astro case studies, services, contact.">
 <meta name="description" content="Sakir Showrov — Senior CMS & Web Developer: Webflow, WordPress, Shopify and AI-assisted digital solutions. 7+ years, remote worldwide.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Caveat:wght@700&family=Montserrat:wght@200;400;600;700;900&display=swap">
 <style>
-:root{--bg:#120f0b;--head:#0c0a07;--text:#f4ece2;--muted:#b9a993;--body:#d9ccb9;--fo:'Oswald',Impact,sans-serif;--fm:'Montserrat',system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark}}
+:root{--bg:#120f0b;--head:#0c0a07;--text:#f4ece2;--muted:#b9a993;--body:#d9ccb9;--fo:'Oswald',Impact,sans-serif;--fm:'Montserrat',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;border:0 solid}
 ul,ol{list-style:none}a{color:inherit;text-decoration:none}
 html{scroll-behavior:smooth}
@@ -27,7 +26,7 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opa
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em 0 .12em;margin:-.05em 0 -.12em}.ch{display:inline-block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-#hd{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--head);padding:.75rem 0;opacity:0}
+#hd{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--head);padding:.75rem 0;padding-top:calc(.75rem + env(safe-area-inset-top,0px));opacity:0}
 #hd nav{display:flex;justify-content:space-between;align-items:center;padding:0 1rem}
 .logo{display:inline-flex;align-items:center;min-height:28px;gap:.08em;font:900 22px/1 var(--fm);letter-spacing:.14em}.logo i{width:.82em;height:.82em;border-radius:50%;background:var(--text)}
 .nl{display:flex;gap:2rem;align-items:center;font-size:18px}.nl a{display:inline-flex;align-items:center;min-height:28px}
@@ -67,6 +66,12 @@ section{position:relative}
 .sv{padding:1rem 0;border-top:1px solid var(--muted)}.sv b{display:block;font:600 1.6rem/1.2 var(--fo)}.sv span{color:var(--muted)}
 .ci{display:grid;gap:6px;margin-top:2rem}.ci li{display:flex;gap:14px;color:var(--body)}.ci span{width:96px;flex:none;color:var(--muted);font:600 12px var(--fm);padding-top:4px}.ci a{text-decoration:underline;text-underline-offset:4px}
 #contact .cta{margin-top:2rem}#end{height:30vh}
+#cases{padding:6rem 0}@media(min-width:1024px){#cases{padding:7rem 0;margin-bottom:30vh}.cs{margin-left:auto;max-width:620px}}
+.cs .subtitle{font-size:1.1rem;line-height:1.5;margin-top:1rem}
+.case{position:relative;padding:2rem 0 2rem 2rem;margin-top:2.5rem;border-top:1px solid var(--muted)}
+.cbar{position:absolute;left:0;top:2rem;bottom:2rem;width:2px;background:rgba(244,236,226,.15)}.cbar i{position:absolute;inset:0;background:var(--text);transform-origin:top;transform:scaleY(0)}
+.case h3{font:600 clamp(30px,4vw,52px)/1.05 var(--fo);margin:.4rem 0 .8rem}.case>p.cd{color:var(--body)}
+.cstep{margin-top:1.2rem}.cstep b{display:block;font:600 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#d9b892}.cstep p{color:var(--body);margin-top:.3rem}
 .stg{display:flex;flex-direction:column;margin-top:2rem}
 .stl{position:sticky;top:0;z-index:2;height:44vh;background:var(--bg)}.stl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sli{position:absolute;left:0;right:0;bottom:3vh;display:flex;justify-content:center;gap:6px}.sli i{width:14px;height:18px;border:2px solid var(--text);transform:skewX(-28deg);opacity:.45;transition:background .3s,opacity .3s}.sli i.on{background:var(--text);opacity:1}
@@ -79,7 +84,7 @@ section{position:relative}
 section h2,section p,section li{text-shadow:0 2px 20px rgba(18,15,11,.85)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
-<header id="hd"><nav class="container"><a class="logo" href="#home" data-cursor="400" aria-label="Sakir Showrov home">SAKIR</a><ul class="nl"><li><a href="#work" data-cursor="100">Work</a></li><li><a href="#contact" data-cursor="100">Let’s talk</a></li><li class="dd"><button class="bg" type="button" aria-label="Menu" aria-expanded="false" data-cursor="100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul class="dm" id="dm"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#craft">Expertise</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li class="cl"><button type="button">close</button></li></ul></li></ul></nav></header>
+<header id="hd"><nav class="container"><a class="logo" href="#home" data-cursor="400" aria-label="Sakir Showrov home">SAKIR</a><ul class="nl"><li><a href="#work" data-cursor="100">Work</a></li><li><a href="#contact" data-cursor="100">Let’s talk</a></li><li class="dd"><button class="bg" type="button" aria-label="Menu" aria-expanded="false" data-cursor="100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul class="dm" id="dm"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#craft">Expertise</a></li><li><a href="#work">Work</a></li><li><a href="#cases">Case Studies</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li class="cl"><button type="button">close</button></li></ul></li></ul></nav></header>
 <div id="loader"><h3>SAKIR</h3><span id="counter">0</span><span>%</span></div><div id="cursor"></div>
 <main id="content"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -95,7 +100,7 @@ const E=[["MedVirtual","Senior Webflow Developer","Jan 2026 – Present",["Build
 ["Store Republic","Frontend Developer","Mar 2017 – Sep 2020",["Improved site load times by 70% and user engagement by 85%.","Cross-platform compatibility and mobile responsiveness."]]];
 /* name, category, description, importance 1-3 */
 const T=[["Webflow","cms","Certified in 101, CMS and Layout. Custom sites, CMS collections, interactions and custom code.",3],["WordPress","cms","Custom builds and themes, with working PHP knowledge.",3],["Elementor","cms","Custom layouts and reusable templates beyond stock page-builder designs.",2],["Shopify","cms","Custom sections and theme logic for tailored storefronts.",2],
-["HTML","fe","Semantic, accessible markup.",2],["CSS","fe","Responsive, mobile-first layouts.",2],["JavaScript","fe","Interactive components and custom code embeds.",3],["GSAP","fe","Scroll-driven animation.",2],["Three.js","fe","3D visuals for the web, as on this site.",2],["REST APIs","fe","Third-party service and API integrations.",1],
+["HTML","fe","Semantic, accessible markup.",2],["CSS","fe","Responsive, mobile-first layouts.",2],["JavaScript","fe","Interactive components and custom code embeds.",3],["GSAP","fe","Scroll-driven animation.",2],["Three.js","fe","3D visuals for the web, as on this site.",2],["Astro","fe","Fast, content-first sites with islands architecture and minimal JavaScript.",2],["REST APIs","fe","Third-party service and API integrations.",1],
 ["React","ai","Used with AI tools to build dashboards and apps. AI-assisted, not a claim of senior-level independent engineering.",1],["Next.js","ai","Used with AI tools for application builds. AI-assisted.",1],["AI-Assisted Dev","ai","Claude, ChatGPT and Kimi to build dashboards, calculators and booking systems.",2],
 ["SEO","pf","Technical SEO and on-page optimization.",2],["Performance","pf","Core Web Vitals and load-time optimization.",2],["Accessibility","pf","Accessible markup, cross-browser testing and security.",2]];
 /* project links: label is the bare domain, shown as a button */
@@ -110,8 +115,11 @@ const P=[["Healthcare Websites","Live websites","medvirtual.ai and mymedicalva.c
 ["Lead Calculator","AI-assisted","Interactive calculations that give visitors instant estimates and send qualified leads to sales.",["AI tools","JavaScript"]],
 ["Pricing & Booking System","AI-assisted","Package selection, pricing calculations, online booking and scheduling workflows.",["AI tools","React / Next.js"]],
 ["Builder Dashboard","AI-assisted","Project management, business data and operations in one place.",["AI tools","React / Next.js"]]];
-const SV=[["Webflow Development","Custom sites · CMS · Interactions · Figma to Webflow"],["WordPress Development","Elementor · Custom layouts · Landing pages · Maintenance"],["Shopify Development","Custom sections · Theme customization · Storefronts"],["Frontend Development","Responsive interfaces · JS components · API integrations"],["AI-Assisted Application Development","Dashboards · Lead systems · Calculators · Booking"],["Website Optimization","Speed · Core Web Vitals · Technical SEO · Accessibility"]];
+const SV=[["Webflow Development","Custom sites · CMS · Interactions · Figma to Webflow"],["WordPress Development","Elementor · Custom layouts · Landing pages · Maintenance"],["Shopify Development","Custom sections · Theme customization · Storefronts"],["Frontend Development","Responsive interfaces · Astro sites · JS components · API integrations"],["AI-Assisted Application Development","Dashboards · Lead systems · Calculators · Booking"],["Website Optimization","Speed · Core Web Vitals · Technical SEO · Accessibility"]];
 
+/* case studies: [sector, title, summary, tags, challenge, approach, goal]. Add more rows here. */
+const CS=[["Healthcare","Astro Healthcare Website","A content-first healthcare website built to load fast and guide patients to the right service.",["Astro","Accessibility","SEO"],"Service-heavy pages risked slow loads and unclear paths to booking, a real problem for people visiting on mobile.","Static Astro pages with JavaScript only where needed, reusable accessible components, structured service content and clear booking calls to action.","A fast, accessible site with content the team can extend without developer help."],
+["SaaS","Astro SaaS Booking Platform","A marketing site plus booking flow for a SaaS product, covering pricing, packages and scheduling.",["Astro","React island","AI-assisted"],"The product needed a fast public site and an interactive pricing and booking experience, two different needs in one build.","Astro for the marketing pages, with one interactive island for package selection, pricing calculation and scheduling, built with AI-assisted workflows.","One cohesive site where content stays lightweight and only the booking flow carries interactive code."]];
 /* eight distinct concept mockups, drawn procedurally (illustrative, not client screenshots) */
 function mk(i){const c=document.createElement('canvas');c.width=800;c.height=500;c.className='pv';c.setAttribute('role','img');c.setAttribute('aria-label','Concept mockup: '+P[i][0]);const x=c.getContext('2d');
 if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h)};
@@ -137,6 +145,7 @@ $('#content').innerHTML=`
 <section id="craft">${mq('Expertise')}<h2 class="sr">Expertise</h2><div class="container"><div class="cols">${Object.keys(CAT).map(k=>`<div><h3 class="words-splitted" data-amount="1">${CAT[k]}</h3><ul>${T.filter(t=>t[1]==k).map(t=>`<li class="wipe rv"><div class="wi"><b>${t[0]}</b><small>${t[2]}</small></div></li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section id="work"><div class="container"><h2 class="title words-splitted" data-amount="2">SELECTED <span class="text-outline">WORK</span></h2><p class="subtitle">Scroll through eight projects. The retro computer on the left loads each one onto its screen. Previews are illustrative concept mockups, not screenshots of client work. Live links appear only where a site is public.</p></div>
 <div class="stg"><div class="stl"><canvas id="pcv" aria-hidden="true"></canvas><p class="n slt" id="slt"></p><div class="sli" id="sli" aria-hidden="true">${P.map(()=>'<i></i>').join('')}</div></div><div class="str">${P.map((p,i)=>`<article class="wp" data-i="${i}"><div class="wpi"><span class="wnum text-outline" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><p class="n">Project ${i+1} of 8 · ${p[1]}</p><h3>${p[0]}</h3><p>${p[2]}</p><div class="tg">${tg(p[3])}</div>${p[4]?'<div class="cta">'+p[4].map(l=>`<a class="btn sm" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+'</div>':''}</div></article>`).join('')}</div></div></section>
+<section id="cases"><div class="container"><div class="cs"><h2 class="title s words-splitted" data-amount="2">CASE <span class="text-outline">STUDIES</span></h2><p class="subtitle rv">Builds with <strong>Astro</strong>: fast, content-first sites that add interactivity only where it matters. Details and results are added as each project goes live.</p>${CS.map((c,i)=>`<article class="case"><div class="cbar" aria-hidden="true"><i></i></div><p class="n">Case ${String(i+1).padStart(2,'0')} · ${c[0]}</p><h3>${c[1]}</h3><p class="cd">${c[2]}</p><div class="tg">${tg(c[3])}</div><div class="cstep"><b>Challenge</b><p>${c[4]}</p></div><div class="cstep"><b>Approach</b><p>${c[5]}</p></div><div class="cstep"><b>Goal</b><p>${c[6]}</p></div></article>`).join('')}</div></div></section>
 <section id="services"><div class="container"><h2 class="title words-splitted" data-amount="2">WHAT I <span class="text-outline">BUILD</span></h2><div class="svg">${SV.map(s=>`<div class="sv wipe rv"><div class="wi"><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div></div></section>
 <section id="contact">${mq('Let’s talk')}<div class="container"><h2 class="title words-splitted" data-amount="3">LET’S BUILD<br><span class="text-outline">SOMETHING</span><br>EXTRAORDINARY.</h2><p class="subtitle" style="max-width:640px">Have a project, an idea, or a business challenge? Let’s turn it into a meaningful digital experience.</p><div class="cta"><a class="btn p" href="mailto:${MAIL}?subject=Project%20inquiry&body=Name%3A%0ACompany%3A%0AProject%20type%3A%0ABudget%3A%0ADetails%3A%0A">Start a project</a><a class="btn" href="mailto:${MAIL}?subject=Let%27s%20talk">Let’s talk</a><a class="btn" id="cvb" href="https://drive.google.com/file/d/1fCL3Hm5jAIVXJKVIndh6uJyHL03qXcPg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download CV</a></div><p class="n" id="cvn" role="status" style="margin-top:.8rem"></p><ul class="ci"><li><span>Email</span><a href="mailto:${MAIL}">${MAIL}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sakir-md-showrov-133497159/" target="_blank" rel="noopener">linkedin.com/in/sakir-md-showrov</a></li><li><span>Location</span>Bangladesh</li><li><span>Availability</span>Worldwide remote projects</li></ul></div></section><div id="end"></div>`;
 
@@ -145,7 +154,7 @@ $('#content').innerHTML=`
 function sp(root){const out=[];root.setAttribute('aria-label',root.textContent.trim().replace(/\s+/g,' '));(function w(n){[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;wd.append(s);out.push(s)});f.append(wd)});c.replaceWith(f)}else if(c.nodeType==1&&c.tagName!=='BR')w(c)})})(root);return out}
 const fit=()=>{const t=$('#main-title'),c=t.parentElement,cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);t.style.setProperty('--fit','100px');t.style.display='inline-block';const w=t.getBoundingClientRect().width;t.style.display='';t.style.setProperty('--fit',Math.min(100*av/w,innerHeight*.26)+'px')};
 const rnd=Math.random;
-/* procedural shapes (replace the photo-sampled objects): browser window, ribbed dome, portal rings */
+/* procedural shapes: browser window, gear (about), ribbed dome, portal rings */
 const rect=(x,y,w,h,k=1)=>({w:k,l:2*(w+h),f:u=>{let d=u*2*(w+h);if(d<w)return[x+d,y,0];d-=w;if(d<h)return[x+w,y+d,0];d-=h;if(d<w)return[x+w-d,y+h,0];d-=w;return[x,y+h-d,0]}}),
 line=(a,b,c,d,k=1)=>({w:k,l:Math.hypot(c-a,d-b),f:u=>[a+(c-a)*u,b+(d-b)*u,0]}),
 circ=(x,y,r,k=1)=>({w:k,l:6.283*r,f:u=>[x+r*Math.cos(u*6.283),y+r*Math.sin(u*6.283),0]}),
@@ -155,13 +164,25 @@ const smsPts=(()=>{const c=document.createElement('canvas');c.width=900;c.height
 const shapeWin=n=>gen([rect(-6.5,-4.1,13,8.2,2),line(-6.5,3.1,6.5,3.1),circ(-5.9,3.6,.16,3),circ(-5.4,3.6,.16,3),circ(-4.9,3.6,.16,3),rect(-3.4,3.35,6.8,.5),{w:1,l:150,f:()=>{const q=smsPts[Math.floor(rnd()*smsPts.length)];return[(q[0]-450)*.02,(205-q[1])*.02-.4,0]}}],n,.05,p=>[p[0],p[1],p[2]+(rnd()-.5)*.3]);
 const shapeDome=n=>{const R=6,c=Math.cos(.35),s=Math.sin(.35);return gen([{w:1,l:164,f:()=>{const ph=Math.floor(rnd()*20)/20*6.283,th=.2+rnd()*1.371;return[R*Math.sin(th)*Math.cos(ph),R*Math.cos(th),R*Math.sin(th)*Math.sin(ph)]}},{w:3,l:7.5,f:u=>[R*Math.sin(.2)*Math.cos(u*6.283),R*Math.cos(.2),R*Math.sin(.2)*Math.sin(u*6.283)]},{w:1,l:37.7,f:u=>[R*Math.cos(u*6.283),0,R*Math.sin(u*6.283)]}],n,.08,p=>[p[0],p[1]*c-p[2]*s-3,p[1]*s+p[2]*c])};
 const shapePortal=n=>gen([0,1,2,3,4,5].map(i=>{const r=(1.5+i*1.1)*.9;return{w:1,l:6.283*r,f:u=>[r*Math.cos(u*6.283),r*Math.sin(u*6.283),0]}}).concat([{w:1,l:5,f:()=>{const r=1.2*Math.sqrt(rnd()),a=rnd()*6.283;return[r*Math.cos(a),r*Math.sin(a),0]}}]),n,.1);
+const shapeGear=n=>{const TN=12,R0=3,R1=3.4,tooth=s=>s<.12?s/.12:s<.45?1:s<.57?1-(s-.45)/.12:0,
+gr={w:2,l:26,f:u=>{const th=u*6.283,r=R0+(R1-R0)*tooth((u*TN)%1);return[r*Math.cos(th),r*Math.sin(th),0]}},
+spk=[0,1,2,3,4,5].map(i=>{const a=i*1.0472+.26;return line(.7*Math.cos(a),.7*Math.sin(a),1.9*Math.cos(a),1.9*Math.sin(a),2)}),
+c=Math.cos(-.5),s=Math.sin(-.5);
+return gen([gr,circ(0,0,1.9,2),circ(0,0,.7,2),...spk],n,.06,p=>{const z=rnd()<.5?-.3:.3;return[p[0]*c+z*s,p[1],-p[0]*s+z*c]})};
+
+const shapePlanet=n=>{const R=2.4,cx=Math.cos(1),sx=Math.sin(1),c=Math.cos(-.4),s=Math.sin(-.4),
+lat=[-.8,-.45,0,.45,.8].map(a=>({w:1,l:6.283*R*Math.cos(a),f:u=>[R*Math.cos(a)*Math.cos(u*6.283),R*Math.sin(a),R*Math.cos(a)*Math.sin(u*6.283)]})),
+mer=[0,1,2,3].map(i=>({w:1,l:6.283*R,f:u=>{const t=u*6.283,a=i*.785;return[R*Math.cos(t)*Math.cos(a),R*Math.sin(t),R*Math.cos(t)*Math.sin(a)]}})),
+ring=(r,k)=>({w:k,l:6.283*r,f:u=>[r*Math.cos(u*6.283),0,r*Math.sin(u*6.283)]}),
+moon={w:4,l:3,f:()=>{const r=.4*Math.cbrt(rnd()),a=rnd()*6.283,b=Math.acos(2*rnd()-1);return[3.7+r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a)]}};
+return gen([...lat,...mer,ring(3.7,2.5),ring(4.2,1.5),moon],n,.06,p=>{const y1=p[1]*cx-p[2]*sx,z1=p[1]*sx+p[2]*cx;return[p[0]*c-y1*s,p[0]*s+y1*c,z1]})};
 
 /* scene */
 let glOK=false;try{const t=document.createElement('canvas');glOK=!!(t.getContext('webgl2')||t.getContext('webgl'))&&!!window.THREE}catch(e){}
 const U={uProgress:{value:0},uIntro:{value:RM?1:0},uTime:{value:0},uCursor:{value:new THREE.Vector2(99,99)},uOpacity:{value:mob?.5:1},uDpr:{value:Math.min(devicePixelRatio,2)},uA:{value:new THREE.Color('#d9b892')},uD:{value:new THREE.Color('#c47a52')}};
 let ren,cam,cloud,dust,plane,rc;const Ra=new THREE.Vector2(-.85,-.45),tgt=new THREE.Vector2(0,0);
-const VS=`uniform float uProgress,uTime,uDpr;uniform vec2 uCursor;attribute vec3 position2,position3;attribute float scale;varying float vScale,vVawe;varying vec3 vPos;
-void main(){float pr=uProgress*1.999,f=fract(pr);vec3 a=mix(position,position2,step(1.,pr)),b=mix(position2,position3,step(1.,pr));vec3 m=mix(a,b,smoothstep(.01,.99,f));
+const VS=`uniform float uProgress,uTime,uDpr;uniform vec2 uCursor;attribute vec3 position2,position3,position4,position5;attribute float scale;varying float vScale,vVawe;varying vec3 vPos;
+void main(){float pr=uProgress*3.999,f=fract(pr);vec3 a=mix(mix(mix(position,position2,step(1.,pr)),position3,step(2.,pr)),position4,step(3.,pr)),b=mix(mix(mix(position2,position3,step(1.,pr)),position4,step(2.,pr)),position5,step(3.,pr));vec3 m=mix(a,b,smoothstep(.01,.99,f));
 float v=sin(smoothstep(.1,.95,f)*3.14);v=v*v*v;vec3 p=m*(1.+v*5.);vec4 w=modelMatrix*vec4(p,1.);w.xyz+=normalize(normal)*v*6.*scale;
 float sf=scale*2.-1.,off=scale*10.,it=(.05+v*.2)*sf;w.x+=sin(uTime*scale+off)*it;w.y+=cos(uTime*scale+off)*it;
 vec2 d=w.xy-uCursor;float near=1.-smoothstep(0.,4.,length(d));w.xyz+=normalize(vec3(d,1.))*near*(.5+v);
@@ -173,18 +194,18 @@ float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h
 void main(){float s=smoothstep(.7,.8,1.-2.*distance(gl_PointCoord,vec2(.5)));float pct=n3((vPos+uTime*.5)*.5)*2.-.5;vec3 c=mix(uD,uA,pct);
 float a=vScale*uIntro;a*=(1.-(1.-smoothstep(-3.,1.,vPos.z))*.8)*(1.-vVawe*.3);a*=uOpacity;gl_FragColor=vec4(s*c,s*a);}`;
 function mkPts(n,sh,scl,u){const g=new THREE.BufferGeometry(),nm=new Float32Array(n*3),sc=new Float32Array(n);for(let i=0;i<n;i++){const v=new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize();nm.set([v.x,v.y,v.z],i*3);sc[i]=rnd()*scl}
-g.setAttribute('position',new THREE.BufferAttribute(sh[0],3));g.setAttribute('position2',new THREE.BufferAttribute(sh[1],3));g.setAttribute('position3',new THREE.BufferAttribute(sh[2],3));g.setAttribute('normal',new THREE.BufferAttribute(nm,3));g.setAttribute('scale',new THREE.BufferAttribute(sc,1));
+g.setAttribute('position',new THREE.BufferAttribute(sh[0],3));g.setAttribute('position2',new THREE.BufferAttribute(sh[1],3));g.setAttribute('position3',new THREE.BufferAttribute(sh[2],3));g.setAttribute('position4',new THREE.BufferAttribute(sh[3],3));g.setAttribute('position5',new THREE.BufferAttribute(sh[4],3));g.setAttribute('normal',new THREE.BufferAttribute(nm,3));g.setAttribute('scale',new THREE.BufferAttribute(sc,1));
 const P=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));P.frustumCulled=false;return P}
 function build(){const N=mob?25000:60000;ren=new THREE.WebGLRenderer({antialias:devicePixelRatio<2,alpha:false});ren.domElement.id='gl';ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.setClearColor(0x120f0b);document.body.prepend(ren.domElement);
 cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);cam.position.set(0,0,RM?12:60);const S=new THREE.Scene();
-cloud=mkPts(N,[shapeWin(N),shapeDome(N),shapePortal(N)],1,U);S.add(cloud);
-const D=mkPts(700,[0,1,2].map(()=>{const a=new Float32Array(2100);for(let i=0;i<2100;i++)a[i]=(rnd()-.5)*20;return a}),2,{...U,uProgress:{value:0}});dust=D;S.add(D);
+cloud=mkPts(N,[shapeWin(N),shapeGear(N),shapeDome(N),shapePlanet(N),shapePortal(N)],1,U);S.add(cloud);
+const D=mkPts(700,[0,1,2,3,4].map(()=>{const a=new Float32Array(2100);for(let i=0;i<2100;i++)a[i]=(rnd()-.5)*20;return a}),2,{...U,uProgress:{value:0}});dust=D;S.add(D);
 plane=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshBasicMaterial({visible:false}));plane.position.z=1;S.add(plane);rc=new THREE.Raycaster();ren.scene=S}
-const STOPS=[[0,2.45],[0,-1.1],[5.3,-.4]];let B=1,C=2,pS=0;
-const meas=()=>{B=Math.max(1,$('#craft').offsetTop);C=Math.max(B+1,$('#contact').offsetTop-innerHeight*.3)};
+const STOPS=[[0,2.45],[8,0],[0,-1.1],[-8,0],[5.3,-.4]];let A=1,B=2,D=3,C=4,pS=0;
+const meas=()=>{const ab=$('#about');A=Math.max(1,ab.offsetTop+ab.offsetHeight/2-innerHeight/2);B=Math.max(A+1,$('#craft').offsetTop);const cs=$('#cases');D=Math.max(B+1,cs.offsetTop+cs.offsetHeight/2-innerHeight/2);C=Math.max(D+1,$('#contact').offsetTop-innerHeight*.3)};
 const sm=t=>t*t*(3-2*t),cur=$('#cursor');
-function frame(now){requestAnimationFrame(frame);if(!ren||document.hidden)return;const dt=Math.min((now-frame.l||16)/1000,.05);frame.l=now;U.uTime.value+=dt;const k=RM?1:Math.min(1,dt*3),y=scrollY,p=y<B?.5*y/B:.5+.5*cl((y-B)/(C-B));pS+=(p-pS)*k;U.uProgress.value=pS;U.uOpacity.value=(mob?.5:1)*(.24+.76*Math.max(cl(1-(y-innerHeight*.3)/(innerHeight*.8)),cl((y-(C-innerHeight*.8))/(innerHeight*.6))));
-const hf=pS<.5?sm(pS*2):sm((pS-.5)*2),a=STOPS[pS<.5?0:1],b=STOPS[pS<.5?1:2],m=mob?.5:1;cloud.position.set((a[0]+(b[0]-a[0])*hf)*m,(a[1]+(b[1]-a[1])*hf)*m,0);
+function frame(now){requestAnimationFrame(frame);if(!ren||document.hidden)return;const dt=Math.min((now-frame.l||16)/1000,.05);frame.l=now;U.uTime.value+=dt;const k=RM?1:Math.min(1,dt*3),y=scrollY,p=y<A?y/A/4:y<B?(1+(y-A)/(B-A))/4:y<D?(2+(y-B)/(D-B))/4:(3+cl((y-D)/(C-D)))/4;pS+=(p-pS)*k;U.uProgress.value=pS;U.uOpacity.value=(mob?.5:1)*(.24+.76*Math.max(cl(1-(y-innerHeight*.3)/(innerHeight*.8)),.85*cl(1.2-Math.abs(y-A)/(innerHeight*.75)),.85*cl(1.2-Math.abs(y-D)/(innerHeight*.75)),cl((y-(C-innerHeight*.8))/(innerHeight*.6))));
+const sg=Math.min(3,Math.floor(pS*4)),hf=sm(pS*4-sg),sf=Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720),m=mob?.5:1;STOPS[1][0]=6.93*cam.aspect-3.9*sf;STOPS[3][0]=-(6.93*cam.aspect-4.8*sf);const a=STOPS[sg],b=STOPS[sg+1];cloud.position.set((a[0]+(b[0]-a[0])*hf)*m,(a[1]+(b[1]-a[1])*hf)*m,0);
 cloud.scale.setScalar(Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720));cloud.rotation.y=Math.sin(U.uTime.value*.5)*.15;cloud.rotation.z=Math.sin(-U.uTime.value*.5)*.15;
 const sr=y/Math.max(1,document.documentElement.scrollHeight-innerHeight);dust.rotation.x=dust.rotation.y=6.283*sr;
 cam.position.x+=(Ra.x*4-cam.position.x)*Math.min(1,dt*4);cam.position.y+=(Ra.y*4-cam.position.y)*Math.min(1,dt*4);cam.lookAt(0,0,0);
@@ -204,7 +225,8 @@ $$('.strip').forEach(s=>{s.innerHTML=s.innerHTML.repeat(4);const r=s.dataset.dir
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.append(mk(+e.target.dataset.i))}}),{rootMargin:'500px'});$$('.ph').forEach(p=>io.observe(p));
 const title=$('#main-title'),desc=$('#main-description'),tCh=[],dCh=[];
 function reveals(){$$('.words-splitted').forEach(el=>{const ch=sp(el);if(RM)return;gsap.set(ch,{autoAlpha:0,y:100});ScrollTrigger.create({trigger:el,start:mob?'top 60%':'top 90%',once:true,onEnter:()=>gsap.to(ch,{y:0,rotate:0,autoAlpha:1,ease:'power3.out',duration:.9,stagger:{amount:(+(el.dataset.amount||1))/2}})})});
-if(!RM)$$('.rv').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.from(el,{y:50,autoAlpha:0,duration:.9,ease:'power3.out'})}))}
+if(!RM)$$('.rv').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.from(el,{y:50,autoAlpha:0,duration:.9,ease:'power3.out'})}));
+if(!RM)$$('.case').forEach(c=>{const st=[...c.querySelectorAll('.cstep')],bar=c.querySelector('.cbar i'),tl=gsap.timeline({scrollTrigger:{trigger:c,start:'top 70%',end:'bottom 60%',scrub:.6}});gsap.set(st,{autoAlpha:.2,y:24});tl.to(bar,{scaleY:1,ease:'none',duration:st.length});st.forEach((s,i)=>tl.to(s,{autoAlpha:1,y:0,duration:.6,ease:'power2.out'},i*.9))})}
 
 /* work: sticky retro computer + project panels */
 (function(){const st=$('.stg');if(!st)return;const panels=$$('.wp'),ind=$$('#sli i'),slt=$('#slt'),cv=$('#pcv');let ren,ok=glOK;
