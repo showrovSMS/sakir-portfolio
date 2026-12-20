@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sakir Showrov — Senior CMS & Web Developer</title>
-<meta name="claude:search" content="Dark single-page portfolio for Sakir Showrov, a senior CMS and web developer. A fixed WebGL point cloud of sand and terracotta particles morphs on scroll from a browser window into a tilted gear on the right of the about section, then a ribbed dome, a ringed planet beside the case studies, and a portal. Loader counter, letter-by-letter reveals, marquees, difference-blend cursor, film-grain dots. Sections: about, experience, expertise, eight project mockups, Astro case studies, services, contact.">
+<meta name="claude:search" content="Dark single-page portfolio for Sakir Showrov, a senior CMS and web developer. A fixed WebGL point cloud of sand and terracotta particles opens on a hero section where a point cloud shaped like a browser window with the letters SMS morphs on scroll into a tilted gear on the right of the about section, then a ribbed dome, a ringed planet beside the case studies, a portal, and finally the name SAKIR spelled along the bottom of the screen in the contact section. Letter-by-letter reveals, marquees, difference-blend cursor, film-grain dots. Sections: about, experience, expertise, eight project mockups, Astro case studies, services, contact.">
 <meta name="description" content="Sakir Showrov — Senior CMS & Web Developer: Webflow, WordPress, Shopify and AI-assisted digital solutions. 7+ years, remote worldwide.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Caveat:wght@700&family=Montserrat:wght@200;400;600;700;900&display=swap">
@@ -43,9 +43,14 @@ section{position:relative}
 #main-title{font:700 100px/.9 var(--fo);font-size:var(--fit,100px);white-space:nowrap;letter-spacing:.005em;margin-bottom:.12em;opacity:0}
 #main-description{max-width:560px;line-height:1.35;opacity:0}@media(min-width:1920px){#main-description{font-size:2rem;max-width:760px}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem}.hb,.hn{opacity:0}.hn{margin-top:1rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:99px;border:1px solid rgba(244,236,226,.35);font:600 14px var(--fm);letter-spacing:.06em;color:var(--text);background:none;transition:background .3s,color .3s,transform .3s}
-.btn:hover{background:rgba(244,236,226,.12);transform:translateY(-2px)}.wpi .cta{gap:8px}.btn.sm{min-height:32px;padding:6px 14px;font:500 12px var(--fm);letter-spacing:.02em;border-color:rgba(244,236,226,.25)}.btn.sm::after{content:"↗";margin-left:6px;font-size:11px;opacity:.55;transition:opacity .3s,transform .3s}.btn.sm:hover{transform:none}.btn.sm:hover::after{opacity:1;transform:translate(1px,-1px)}
-.btn.p{background:var(--text);color:var(--bg)}.btn.p:hover{background:#d9b892}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:99px;font:600 14px var(--fm);letter-spacing:.06em;color:var(--text);background:linear-gradient(135deg,rgba(244,236,226,.17),rgba(244,236,226,.05));border:1px solid rgba(244,236,226,.24);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.04),0 8px 24px -10px rgba(0,0,0,.65);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,box-shadow .35s}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg) translateX(-120%)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(244,236,226,.28),rgba(244,236,226,.1));border-color:rgba(244,236,226,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 14px 30px -12px rgba(0,0,0,.75),0 0 26px -4px rgba(217,184,146,.4)}.btn:hover::before{transform:skewX(-20deg) translateX(420%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.p{background:linear-gradient(135deg,rgba(244,236,226,.9),rgba(217,184,146,.8));color:#1a140d;border-color:rgba(255,255,255,.55);text-shadow:none}
+@media(hover:hover){.btn.p:hover{background:linear-gradient(135deg,rgba(255,246,234,.97),rgba(228,196,156,.92));border-color:#fff}}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover{transition:background .2s,border-color .2s;transform:none}.btn::before{display:none}}
+.wpi .cta{gap:8px}.btn.sm{min-height:32px;padding:6px 14px;font:500 12px var(--fm);letter-spacing:.02em;border-color:rgba(244,236,226,.3)}.btn.sm::after{content:"↗";margin-left:6px;font-size:11px;opacity:.6;transition:opacity .3s,transform .3s}.btn.sm:active::after{opacity:1}@media(hover:hover){.btn.sm:hover::after{opacity:1;transform:translate(2px,-2px)}}
 #about,#experience,#craft,#work,#services,#contact{padding:6rem 0}@media(min-width:1024px){#about,#craft{padding:7rem 0;margin-bottom:30vh}}
 .ab{max-width:900px}.ab .subtitle{margin-top:1.25rem;font-size:1.15rem;line-height:1.5;max-width:680px}
 .ov{overflow:hidden}.strip{display:flex;white-space:nowrap;width:max-content}
@@ -65,7 +70,7 @@ section{position:relative}
 .svg{display:grid;gap:1.5rem 3rem;margin-top:2rem}@media(min-width:768px){.svg{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.svg{grid-template-columns:repeat(3,1fr)}}
 .sv{padding:1rem 0;border-top:1px solid var(--muted)}.sv b{display:block;font:600 1.6rem/1.2 var(--fo)}.sv span{color:var(--muted)}
 .ci{display:grid;gap:6px;margin-top:2rem}.ci li{display:flex;gap:14px;color:var(--body)}.ci span{width:96px;flex:none;color:var(--muted);font:600 12px var(--fm);padding-top:4px}.ci a{text-decoration:underline;text-underline-offset:4px}
-#contact .cta{margin-top:2rem}#end{height:30vh}
+#contact .cta{margin-top:2rem}#end{height:20vh}
 #cases{padding:6rem 0}@media(min-width:1024px){#cases{padding:7rem 0;margin-bottom:30vh}.cs{margin-left:auto;max-width:620px}}
 .cs .subtitle{font-size:1.1rem;line-height:1.5;margin-top:1rem}
 .case{position:relative;padding:2rem 0 2rem 2rem;margin-top:2.5rem;border-top:1px solid var(--muted)}
@@ -83,6 +88,24 @@ section{position:relative}
 .nogl .stl{display:none}.nogl .wp{opacity:1;min-height:0}
 section h2,section p,section li{text-shadow:0 2px 20px rgba(18,15,11,.85)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}html{scroll-behavior:auto}}
+@media(max-width:1023px){
+.subtitle{font-weight:300;color:#eadfce}
+.n,.cols li,.cols li small,.job ul,.sv span{color:#d2c4ad}
+.text-outline{-webkit-text-stroke:1.5px var(--text)}
+section h2,section h3,section p,section li{text-shadow:0 1px 14px rgba(18,15,11,.95),0 0 4px rgba(18,15,11,.85)}
+#content>section{background:linear-gradient(rgba(18,15,11,.5),rgba(18,15,11,.5))}
+#home{background:linear-gradient(to top,rgba(18,15,11,.8),rgba(18,15,11,.2) 78%)}
+}
+@media(max-width:990px){
+.stl{top:calc(64px + env(safe-area-inset-top,0px));height:36vh;height:36svh}
+.stl::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:linear-gradient(var(--bg),rgba(18,15,11,0));pointer-events:none}
+.sli{bottom:2vh}.slt{bottom:calc(2vh + 28px)}
+.wp{min-height:calc(100vh - 36vh - 64px);min-height:calc(100svh - 36svh - 64px);align-items:flex-start;padding:2.5rem var(--pad) 4rem;opacity:.3}
+.wp.on{opacity:1}
+.wnum{font-size:clamp(52px,16vw,84px);margin-bottom:.05em}
+.wpi h3{margin:.3rem 0 .7rem}
+}
+#contact{padding-bottom:3.5rem}
 </style></head><body>
 <header id="hd"><nav class="container"><a class="logo" href="#home" data-cursor="400" aria-label="Sakir Showrov home">SAKIR</a><ul class="nl"><li><a href="#work" data-cursor="100">Work</a></li><li><a href="#contact" data-cursor="100">Let’s talk</a></li><li class="dd"><button class="bg" type="button" aria-label="Menu" aria-expanded="false" data-cursor="100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul class="dm" id="dm"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#craft">Expertise</a></li><li><a href="#work">Work</a></li><li><a href="#cases">Case Studies</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li class="cl"><button type="button">close</button></li></ul></li></ul></nav></header>
 <div id="loader"><h3>SAKIR</h3><span id="counter">0</span><span>%</span></div><div id="cursor"></div>
@@ -118,8 +141,12 @@ const P=[["Healthcare Websites","Live websites","medvirtual.ai and mymedicalva.c
 const SV=[["Webflow Development","Custom sites · CMS · Interactions · Figma to Webflow"],["WordPress Development","Elementor · Custom layouts · Landing pages · Maintenance"],["Shopify Development","Custom sections · Theme customization · Storefronts"],["Frontend Development","Responsive interfaces · Astro sites · JS components · API integrations"],["AI-Assisted Application Development","Dashboards · Lead systems · Calculators · Booking"],["Website Optimization","Speed · Core Web Vitals · Technical SEO · Accessibility"]];
 
 /* case studies: [sector, title, summary, tags, challenge, approach, goal]. Add more rows here. */
-const CS=[["Healthcare","Astro Healthcare Website","A content-first healthcare website built to load fast and guide patients to the right service.",["Astro","Accessibility","SEO"],"Service-heavy pages risked slow loads and unclear paths to booking, a real problem for people visiting on mobile.","Static Astro pages with JavaScript only where needed, reusable accessible components, structured service content and clear booking calls to action.","A fast, accessible site with content the team can extend without developer help."],
-["SaaS","Astro SaaS Booking Platform","A marketing site plus booking flow for a SaaS product, covering pricing, packages and scheduling.",["Astro","React island","AI-assisted"],"The product needed a fast public site and an interactive pricing and booking experience, two different needs in one build.","Astro for the marketing pages, with one interactive island for package selection, pricing calculation and scheduling, built with AI-assisted workflows.","One cohesive site where content stays lightweight and only the booking flow carries interactive code."]];
+const CS=[["Healthcare","MedVirtual Platform","medvirtual.ai: a healthcare virtual assistant staffing platform built and maintained in Webflow.",["Webflow","Custom code","Performance"],"The platform had to explain its service clearly, build trust and let visitors estimate value quickly.","Responsive Webflow pages and reusable components with custom HTML, CSS and JavaScript, scroll animations, ROI calculators, plus performance and accessibility work.","A live, maintained platform with interactive tools and reusable components.","Delivered"],
+["Marketing","Growmodo Landing Pages","Landing pages and marketing sites built in Webflow with CMS-driven content.",["Webflow CMS","Landing pages","APIs"],"Marketing sites had to attract more visitors while staying easy to update.","Landing pages with CMS collections, dynamic content, third-party services and APIs, tested across browsers and devices.","Contributed to a 21% increase in page views within two months.","Result"],
+["E-commerce","Store Republic Performance","Frontend improvements for an online store, focused on speed and mobile experience.",["Frontend","Performance","Responsive"],"The store needed faster load times and a smoother experience across devices.","Frontend optimisation, cross-platform compatibility fixes and mobile responsiveness work.","Site load times improved by 70% and user engagement by 85%.","Result"],
+["Healthcare","Astro Healthcare Website","A content-first healthcare website built to load fast and guide patients to the right service.",["Astro","Accessibility","SEO"],"Service-heavy pages risked slow loads and unclear paths to booking, a real problem for people visiting on mobile.","Static Astro pages with JavaScript only where needed, reusable accessible components, structured service content and clear booking calls to action.","A fast, accessible site with content the team can extend without developer help."],
+["SaaS","Astro SaaS Booking Platform","A marketing site plus booking flow for a SaaS product, covering pricing, packages and scheduling.",["Astro","React island","AI-assisted"],"The product needed a fast public site and an interactive pricing and booking experience, two different needs in one build.","Astro for the marketing pages, with one interactive island for package selection, pricing calculation and scheduling, built with AI-assisted workflows.","One cohesive site where content stays lightweight and only the booking flow carries interactive code."],
+["AI-assisted","Lead Calculator & Booking Tools","An interactive estimate calculator and booking flow that turn visitors into qualified leads.",["AI tools","JavaScript","React / Next.js"],"Visitors wanted instant estimates and an easy way to book, while sales needed qualified leads.","Interactive calculations, package selection, pricing and scheduling workflows, built with AI-assisted development.","Working tools that give instant estimates and pass qualified leads to sales.","Delivered"]];
 /* eight distinct concept mockups, drawn procedurally (illustrative, not client screenshots) */
 function mk(i){const c=document.createElement('canvas');c.width=800;c.height=500;c.className='pv';c.setAttribute('role','img');c.setAttribute('aria-label','Concept mockup: '+P[i][0]);const x=c.getContext('2d');
 if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h)};
@@ -145,7 +172,7 @@ $('#content').innerHTML=`
 <section id="craft">${mq('Expertise')}<h2 class="sr">Expertise</h2><div class="container"><div class="cols">${Object.keys(CAT).map(k=>`<div><h3 class="words-splitted" data-amount="1">${CAT[k]}</h3><ul>${T.filter(t=>t[1]==k).map(t=>`<li class="wipe rv"><div class="wi"><b>${t[0]}</b><small>${t[2]}</small></div></li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section id="work"><div class="container"><h2 class="title words-splitted" data-amount="2">SELECTED <span class="text-outline">WORK</span></h2><p class="subtitle">Scroll through eight projects. The retro computer on the left loads each one onto its screen. Previews are illustrative concept mockups, not screenshots of client work. Live links appear only where a site is public.</p></div>
 <div class="stg"><div class="stl"><canvas id="pcv" aria-hidden="true"></canvas><p class="n slt" id="slt"></p><div class="sli" id="sli" aria-hidden="true">${P.map(()=>'<i></i>').join('')}</div></div><div class="str">${P.map((p,i)=>`<article class="wp" data-i="${i}"><div class="wpi"><span class="wnum text-outline" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><p class="n">Project ${i+1} of 8 · ${p[1]}</p><h3>${p[0]}</h3><p>${p[2]}</p><div class="tg">${tg(p[3])}</div>${p[4]?'<div class="cta">'+p[4].map(l=>`<a class="btn sm" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+'</div>':''}</div></article>`).join('')}</div></div></section>
-<section id="cases"><div class="container"><div class="cs"><h2 class="title s words-splitted" data-amount="2">CASE <span class="text-outline">STUDIES</span></h2><p class="subtitle rv">Builds with <strong>Astro</strong>: fast, content-first sites that add interactivity only where it matters. Details and results are added as each project goes live.</p>${CS.map((c,i)=>`<article class="case"><div class="cbar" aria-hidden="true"><i></i></div><p class="n">Case ${String(i+1).padStart(2,'0')} · ${c[0]}</p><h3>${c[1]}</h3><p class="cd">${c[2]}</p><div class="tg">${tg(c[3])}</div><div class="cstep"><b>Challenge</b><p>${c[4]}</p></div><div class="cstep"><b>Approach</b><p>${c[5]}</p></div><div class="cstep"><b>Goal</b><p>${c[6]}</p></div></article>`).join('')}</div></div></section>
+<section id="cases"><div class="container"><div class="cs"><h2 class="title s words-splitted" data-amount="2">CASE <span class="text-outline">STUDIES</span></h2><p class="subtitle rv">Builds with <strong>Astro</strong>: fast, content-first sites that add interactivity only where it matters. Results are shown where they are measured. Astro builds still in progress list goals instead.</p>${CS.map((c,i)=>`<article class="case"><div class="cbar" aria-hidden="true"><i></i></div><p class="n">Case ${String(i+1).padStart(2,'0')} · ${c[0]}</p><h3>${c[1]}</h3><p class="cd">${c[2]}</p><div class="tg">${tg(c[3])}</div><div class="cstep"><b>Challenge</b><p>${c[4]}</p></div><div class="cstep"><b>Approach</b><p>${c[5]}</p></div><div class="cstep"><b>${c[7]||'Goal'}</b><p>${c[6]}</p></div></article>`).join('')}</div></div></section>
 <section id="services"><div class="container"><h2 class="title words-splitted" data-amount="2">WHAT I <span class="text-outline">BUILD</span></h2><div class="svg">${SV.map(s=>`<div class="sv wipe rv"><div class="wi"><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div></div></section>
 <section id="contact">${mq('Let’s talk')}<div class="container"><h2 class="title words-splitted" data-amount="3">LET’S BUILD<br><span class="text-outline">SOMETHING</span><br>EXTRAORDINARY.</h2><p class="subtitle" style="max-width:640px">Have a project, an idea, or a business challenge? Let’s turn it into a meaningful digital experience.</p><div class="cta"><a class="btn p" href="mailto:${MAIL}?subject=Project%20inquiry&body=Name%3A%0ACompany%3A%0AProject%20type%3A%0ABudget%3A%0ADetails%3A%0A">Start a project</a><a class="btn" href="mailto:${MAIL}?subject=Let%27s%20talk">Let’s talk</a><a class="btn" id="cvb" href="https://drive.google.com/file/d/1fCL3Hm5jAIVXJKVIndh6uJyHL03qXcPg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download CV</a></div><p class="n" id="cvn" role="status" style="margin-top:.8rem"></p><ul class="ci"><li><span>Email</span><a href="mailto:${MAIL}">${MAIL}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sakir-md-showrov-133497159/" target="_blank" rel="noopener">linkedin.com/in/sakir-md-showrov</a></li><li><span>Location</span>Bangladesh</li><li><span>Availability</span>Worldwide remote projects</li></ul></div></section><div id="end"></div>`;
 
@@ -177,12 +204,21 @@ ring=(r,k)=>({w:k,l:6.283*r,f:u=>[r*Math.cos(u*6.283),0,r*Math.sin(u*6.283)]}),
 moon={w:4,l:3,f:()=>{const r=.4*Math.cbrt(rnd()),a=rnd()*6.283,b=Math.acos(2*rnd()-1);return[3.7+r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a)]}};
 return gen([...lat,...mer,ring(3.7,2.5),ring(4.2,1.5),moon],n,.06,p=>{const y1=p[1]*cx-p[2]*sx,z1=p[1]*sx+p[2]*cx;return[p[0]*c-y1*s,p[0]*s+y1*c,z1]})};
 
+const NAME={w:20,h:5};
+const shapeName=n=>{const W=1400,H=380,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 320px Oswald,Impact,sans-serif';x.textAlign='center';x.textBaseline='middle';if('letterSpacing' in x)x.letterSpacing='14px';x.fillText('SAKIR',W/2,H/2);
+const d=x.getImageData(0,0,W,H).data,on=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&d[(j*W+i)*4+3]>128,fl=[],ed=[];let x0=W,x1=0,y0=H,y1=0;
+for(let j=0;j<H;j+=2)for(let i=0;i<W;i+=2)if(on(i,j)){(on(i-4,j)&&on(i+4,j)&&on(i,j-4)&&on(i,j+4)?fl:ed).push([i,j]);x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j)}
+if(!fl.length&&!ed.length)fl.push([W/2,H/2]);
+const k=NAME.w/Math.max(1,x1-x0),cx=(x0+x1)/2,cy=(y0+y1)/2;NAME.h=Math.max(.5,(y1-y0)*k);
+const pick=a=>()=>{const q=a[Math.floor(rnd()*a.length)];return[(q[0]-cx)*k,(cy-q[1])*k,0]};
+return gen([{w:.5,l:100,f:pick(fl.length?fl:ed)},{w:1.5,l:100,f:pick(ed.length?ed:fl)}],n,.05,p=>[p[0],p[1],p[2]+(rnd()-.5)*.3])};
+
 /* scene */
 let glOK=false;try{const t=document.createElement('canvas');glOK=!!(t.getContext('webgl2')||t.getContext('webgl'))&&!!window.THREE}catch(e){}
 const U={uProgress:{value:0},uIntro:{value:RM?1:0},uTime:{value:0},uCursor:{value:new THREE.Vector2(99,99)},uOpacity:{value:mob?.5:1},uDpr:{value:Math.min(devicePixelRatio,2)},uA:{value:new THREE.Color('#d9b892')},uD:{value:new THREE.Color('#c47a52')}};
-let ren,cam,cloud,dust,plane,rc;const Ra=new THREE.Vector2(-.85,-.45),tgt=new THREE.Vector2(0,0);
-const VS=`uniform float uProgress,uTime,uDpr;uniform vec2 uCursor;attribute vec3 position2,position3,position4,position5;attribute float scale;varying float vScale,vVawe;varying vec3 vPos;
-void main(){float pr=uProgress*3.999,f=fract(pr);vec3 a=mix(mix(mix(position,position2,step(1.,pr)),position3,step(2.,pr)),position4,step(3.,pr)),b=mix(mix(mix(position2,position3,step(1.,pr)),position4,step(2.,pr)),position5,step(3.,pr));vec3 m=mix(a,b,smoothstep(.01,.99,f));
+const SMQ=matchMedia('(max-width:1023px)');let ren,cam,cloud,dust,plane,rc;const Ra=new THREE.Vector2(-.85,-.45),tgt=new THREE.Vector2(0,0);
+const VS=`uniform float uProgress,uTime,uDpr;uniform vec2 uCursor;attribute vec3 position2;attribute float scale;varying float vScale,vVawe;varying vec3 vPos;
+void main(){float f=uProgress;vec3 a=position,b=position2;vec3 m=mix(a,b,smoothstep(.01,.99,f));
 float v=sin(smoothstep(.1,.95,f)*3.14);v=v*v*v;vec3 p=m*(1.+v*5.);vec4 w=modelMatrix*vec4(p,1.);w.xyz+=normalize(normal)*v*6.*scale;
 float sf=scale*2.-1.,off=scale*10.,it=(.05+v*.2)*sf;w.x+=sin(uTime*scale+off)*it;w.y+=cos(uTime*scale+off)*it;
 vec2 d=w.xy-uCursor;float near=1.-smoothstep(0.,4.,length(d));w.xyz+=normalize(vec3(d,1.))*near*(.5+v);
@@ -194,26 +230,28 @@ float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h
 void main(){float s=smoothstep(.7,.8,1.-2.*distance(gl_PointCoord,vec2(.5)));float pct=n3((vPos+uTime*.5)*.5)*2.-.5;vec3 c=mix(uD,uA,pct);
 float a=vScale*uIntro;a*=(1.-(1.-smoothstep(-3.,1.,vPos.z))*.8)*(1.-vVawe*.3);a*=uOpacity;gl_FragColor=vec4(s*c,s*a);}`;
 function mkPts(n,sh,scl,u){const g=new THREE.BufferGeometry(),nm=new Float32Array(n*3),sc=new Float32Array(n);for(let i=0;i<n;i++){const v=new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize();nm.set([v.x,v.y,v.z],i*3);sc[i]=rnd()*scl}
-g.setAttribute('position',new THREE.BufferAttribute(sh[0],3));g.setAttribute('position2',new THREE.BufferAttribute(sh[1],3));g.setAttribute('position3',new THREE.BufferAttribute(sh[2],3));g.setAttribute('position4',new THREE.BufferAttribute(sh[3],3));g.setAttribute('position5',new THREE.BufferAttribute(sh[4],3));g.setAttribute('normal',new THREE.BufferAttribute(nm,3));g.setAttribute('scale',new THREE.BufferAttribute(sc,1));
+g.setAttribute('position',new THREE.BufferAttribute(sh[0],3));g.setAttribute('position2',new THREE.BufferAttribute(sh[1],3));g.setAttribute('normal',new THREE.BufferAttribute(nm,3));g.setAttribute('scale',new THREE.BufferAttribute(sc,1));
 const P=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));P.frustumCulled=false;return P}
 function build(){const N=mob?25000:60000;ren=new THREE.WebGLRenderer({antialias:devicePixelRatio<2,alpha:false});ren.domElement.id='gl';ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.setClearColor(0x120f0b);document.body.prepend(ren.domElement);
 cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);cam.position.set(0,0,RM?12:60);const S=new THREE.Scene();
-cloud=mkPts(N,[shapeWin(N),shapeGear(N),shapeDome(N),shapePlanet(N),shapePortal(N)],1,U);S.add(cloud);
-const D=mkPts(700,[0,1,2,3,4].map(()=>{const a=new Float32Array(2100);for(let i=0;i<2100;i++)a[i]=(rnd()-.5)*20;return a}),2,{...U,uProgress:{value:0}});dust=D;S.add(D);
+SH=[shapeWin,shapeGear,shapeDome,shapePlanet,shapePortal,shapeName].map(f=>f(N));cloud=mkPts(N,[new Float32Array(SH[0]),new Float32Array(SH[1])],1,U);S.add(cloud);
+const D=mkPts(700,[0,1,2,3,4,5].map(()=>{const a=new Float32Array(2100);for(let i=0;i<2100;i++)a[i]=(rnd()-.5)*20;return a}),2,{...U,uProgress:{value:0}});dust=D;S.add(D);
 plane=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshBasicMaterial({visible:false}));plane.position.z=1;S.add(plane);rc=new THREE.Raycaster();ren.scene=S}
-const STOPS=[[0,2.45],[8,0],[0,-1.1],[-8,0],[5.3,-.4]];let A=1,B=2,D=3,C=4,pS=0;
-const meas=()=>{const ab=$('#about');A=Math.max(1,ab.offsetTop+ab.offsetHeight/2-innerHeight/2);B=Math.max(A+1,$('#craft').offsetTop);const cs=$('#cases');D=Math.max(B+1,cs.offsetTop+cs.offsetHeight/2-innerHeight/2);C=Math.max(D+1,$('#contact').offsetTop-innerHeight*.3)};
+const STOPS=[[0,2.45],[8,0],[0,-1.1],[-8,0],[5.3,-.4],[0,-5]];let A=1,B=2,D=3,C=4,EN=5,pS=0,seg=-1,YS=[0,1,2,3,4,5],SH=[];const gp=y=>{let i=0;while(i<4&&y>=YS[i+1])i++;return i+cl((y-YS[i])/Math.max(1,YS[i+1]-YS[i]))};function setSeg(s){seg=s;const g=cloud.geometry.attributes;g.position.array.set(SH[s]);g.position2.array.set(SH[s+1]);g.position.needsUpdate=g.position2.needsUpdate=true}
+const meas=()=>{const ab=$('#about');A=Math.max(1,ab.offsetTop+ab.offsetHeight/2-innerHeight/2);B=Math.max(A+1,$('#craft').offsetTop);const cs=$('#cases');D=Math.max(B+1,cs.offsetTop+cs.offsetHeight/2-innerHeight/2);C=Math.max(D+1,$('#contact').offsetTop-innerHeight*.3);const ct=$('#contact h2.title');EN=Math.max(C+1,Math.min(ct.getBoundingClientRect().top+scrollY-innerHeight*.2,document.documentElement.scrollHeight-innerHeight-10));YS=[0,A,B,D,C,EN]};
+const nameNs=()=>Math.min(6.93*(innerWidth/innerHeight)*1.8/NAME.w,6.93*2*.42/NAME.h),setEnd=()=>{$('#end').style.height=glOK?Math.round((NAME.h*nameNs()+.35)/13.86*innerHeight)+'px':'2rem'};
 const sm=t=>t*t*(3-2*t),cur=$('#cursor');
-function frame(now){requestAnimationFrame(frame);if(!ren||document.hidden)return;const dt=Math.min((now-frame.l||16)/1000,.05);frame.l=now;U.uTime.value+=dt;const k=RM?1:Math.min(1,dt*3),y=scrollY,p=y<A?y/A/4:y<B?(1+(y-A)/(B-A))/4:y<D?(2+(y-B)/(D-B))/4:(3+cl((y-D)/(C-D)))/4;pS+=(p-pS)*k;U.uProgress.value=pS;U.uOpacity.value=(mob?.5:1)*(.24+.76*Math.max(cl(1-(y-innerHeight*.3)/(innerHeight*.8)),.85*cl(1.2-Math.abs(y-A)/(innerHeight*.75)),.85*cl(1.2-Math.abs(y-D)/(innerHeight*.75)),cl((y-(C-innerHeight*.8))/(innerHeight*.6))));
-const sg=Math.min(3,Math.floor(pS*4)),hf=sm(pS*4-sg),sf=Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720),m=mob?.5:1;STOPS[1][0]=6.93*cam.aspect-3.9*sf;STOPS[3][0]=-(6.93*cam.aspect-4.8*sf);const a=STOPS[sg],b=STOPS[sg+1];cloud.position.set((a[0]+(b[0]-a[0])*hf)*m,(a[1]+(b[1]-a[1])*hf)*m,0);
-cloud.scale.setScalar(Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720));cloud.rotation.y=Math.sin(U.uTime.value*.5)*.15;cloud.rotation.z=Math.sin(-U.uTime.value*.5)*.15;
+function frame(now){requestAnimationFrame(frame);if(!ren||document.hidden)return;const dt=Math.min((now-frame.l||16)/1000,.05);frame.l=now;U.uTime.value+=dt;const k=RM?1:Math.min(1,dt*3),y=scrollY,p=gp(y);if(seg<0)pS=p;pS+=(p-pS)*k;const sg=Math.min(4,Math.floor(pS)),lf=pS-sg;if(sg!==seg)setSeg(sg);U.uProgress.value=lf;U.uOpacity.value=(mob?.3:SMQ.matches?.45:1)*(1-.35*cl((y-C)/(EN-C)))*(.24+.76*Math.max(cl(1-(y-YS[0]-innerHeight*.3)/(innerHeight*.8)),.85*cl(1.2-Math.abs(y-A)/(innerHeight*.75)),.85*cl(1.2-Math.abs(y-D)/(innerHeight*.75)),cl((y-(C-innerHeight*.8))/(innerHeight*.6))));
+const hf=sm(lf),sf=Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720),m=mob?.5:1;STOPS[1][0]=6.93*cam.aspect-3.9*sf;STOPS[3][0]=-(6.93*cam.aspect-4.8*sf);const ns=nameNs();STOPS[5]=[0,(-6.93+NAME.h*ns/2+.35)/m];const a=STOPS[sg],b=STOPS[sg+1];cloud.position.set((a[0]+(b[0]-a[0])*hf)*m,(a[1]+(b[1]-a[1])*hf)*m,0);
+cloud.scale.setScalar(sf+(ns-sf)*(sg<4?0:sm(lf)));cloud.rotation.y=Math.sin(U.uTime.value*.5)*.15;cloud.rotation.z=Math.sin(-U.uTime.value*.5)*.15;
 const sr=y/Math.max(1,document.documentElement.scrollHeight-innerHeight);dust.rotation.x=dust.rotation.y=6.283*sr;
 cam.position.x+=(Ra.x*4-cam.position.x)*Math.min(1,dt*4);cam.position.y+=(Ra.y*4-cam.position.y)*Math.min(1,dt*4);cam.lookAt(0,0,0);
 rc.setFromCamera(Ra,cam);const h=rc.intersectObject(plane)[0];if(h){U.uCursor.value.x+=(h.point.x-U.uCursor.value.x)*Math.min(1,dt*4);U.uCursor.value.y+=(h.point.y-U.uCursor.value.y)*Math.min(1,dt*4)}
 ren.render(ren.scene,cam)}
 addEventListener('mousemove',e=>{Ra.set(2*e.clientX/innerWidth-1,-2*e.clientY/innerHeight+1);cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
 $$('[data-cursor]').forEach(el=>{el.addEventListener('mouseenter',()=>cur.style.width=el.dataset.cursor+'px');el.addEventListener('mouseleave',()=>cur.style.width='16px')});
-addEventListener('resize',()=>{fit();meas();ScrollTrigger.refresh();if(ren){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}});
+addEventListener('resize',()=>{fit();setEnd();meas();ScrollTrigger.refresh();if(ren){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}});
+
 
 /* menu */
 const bg=$('.bg'),dm=$('#dm'),mi=$$('#dm li');const menu=o=>{dm.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);if(o&&!RM)gsap.from(mi,{duration:.5,ease:'back',autoAlpha:0,y:-50,stagger:{amount:.2}})};
@@ -258,19 +296,22 @@ function setI(i){if(i===idx)return;idx=i;ind.forEach((e,k)=>e.classList.toggle('
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;const d=w/h<.8?5.2:w/h<1.3?4.4:3.9;cam.position.set(0,.55,d);cam.lookAt(0,.2,0);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 function loop(now){if(!vis)return;requestAnimationFrame(loop);const dt=Math.min(now-(last||now),50);last=now;const t=now/1000;
-const p0=panels[0].getBoundingClientRect(),ph=p0.height,mobv=innerWidth<991,ay=mobv?innerHeight*.44+ph/2:innerHeight/2;fl=(ay-p0.top)/ph;setI(Math.max(0,Math.min(P.length-1,Math.floor(fl))));
+const mobv=innerWidth<991;
+if(mobv){const sb=cv.getBoundingClientRect().bottom,thr=sb+.72*(innerHeight-sb);let kk=0;for(let q=0;q<panels.length;q++){if(panels[q].getBoundingClientRect().top<=thr)kk=q;else break}const r=panels[kk].getBoundingClientRect();fl=kk+cl((thr-r.top)/Math.max(1,r.height));setI(kk)}
+else{const p0=panels[0].getBoundingClientRect();fl=(innerHeight/2-p0.top)/p0.height;setI(Math.max(0,Math.min(P.length-1,Math.floor(fl))))}
 const k=1-Math.pow(.915,dt/16.7),tr=-.28+.18*Math.sin(fl*1.1)+Ra.x*.1,tx=.14+.05*Math.cos(fl*1.3)-Ra.y*.06;ry+=(tr-ry)*k;rx+=(tx-rx)*k;pc.rotation.y=ry;pc.rotation.x=rx;if(!RM){pc.position.y=-.3+Math.sin(t*1.4)*.012;pc.rotation.z=Math.sin(t*.9)*.012}
 gl2.intensity=.9+.15*Math.sin(t*7)+gl_*.8;if(now-tl>41){tl=now;draw(t)}ren.render(sc,cam)}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=0;requestAnimationFrame(loop)}else if(!v)vis=false},{threshold:0}).observe(st);
 })();
-/* boot: loader -> build -> intro */
+/* boot: loader -> build -> hero */
 const tick=n=>new Promise(r=>gsap.to('#counter',{duration:RM?0:.6,innerText:n,snap:{innerText:1},onComplete:r})),wait=ms=>new Promise(r=>setTimeout(r,ms));
 function show(){gsap.set(['#hd','#content','#main-title','#main-description','.hb','.hn'],{autoAlpha:1,clearProps:'transform'})}
 async function boot(){await Promise.race([Promise.all([document.fonts.ready,document.fonts.load('700 100px Oswald').catch(()=>0)]),wait(3000)]);fit();tCh.push(...sp(title));dCh.push(...sp(desc));meas();await tick(25);
-if(glOK){try{build()}catch(e){glOK=false}}await tick(50);reveals();await tick(75);if(glOK){await wait(50);requestAnimationFrame(frame)}await tick(100);
+if(glOK){try{build()}catch(e){glOK=false}}await tick(50);reveals();setEnd();meas();await tick(75);if(glOK){await wait(50);requestAnimationFrame(frame)}await tick(100);
 if(RM){$('#loader').style.display='none';show();return}
 const tl=gsap.timeline();tl.to('#loader h3,#loader span',{y:200,autoAlpha:0,duration:.8,ease:'back.in',stagger:.08,onComplete:()=>$('#loader').style.display='none'},0).to('#content',{autoAlpha:1,duration:.5},.5);
 if(glOK)tl.to(cam.position,{z:12,duration:3,ease:'power4.out'},.5).to(U.uIntro,{value:1,duration:3,ease:'power4.out'},1.3);else U.uIntro.value=1;
-tl.set(title,{opacity:1},1.75).from(tCh,{y:200,rotate:15,duration:1,stagger:.03,ease:'power4.out'},1.75).set(desc,{opacity:1},2).from(dCh,{y:50,rotate:15,opacity:0,duration:.5,stagger:{amount:.5},ease:'power4.out'},2).to('#hd',{opacity:1,duration:1,ease:'power4.out'},2).from('#hd',{y:-50,duration:1,ease:'power4.out'},2).to(['.hb','.hn'],{opacity:1,duration:.8,stagger:.15},2.5)}
-boot();setTimeout(()=>{if(getComputedStyle($('#content')).visibility==='hidden'){$('#loader').style.display='none';show();U.uIntro.value=1;if(cam)cam.position.z=12}},9000+3000);
+tl.to('#hd',{opacity:1,duration:1,ease:'power4.out'},2).from('#hd',{y:-50,duration:1,ease:'power4.out'},2);
+tl.call(()=>{const h=gsap.timeline();h.set(title,{opacity:1},0).from(tCh,{y:200,rotate:15,duration:1,stagger:.03,ease:'power4.out'},0).set(desc,{opacity:1},.25).from(dCh,{y:50,rotate:15,opacity:0,duration:.5,stagger:{amount:.5},ease:'power4.out'},.25).to(['.hb','.hn'],{opacity:1,duration:.8,stagger:.15},.75)},null,1.2)}
+boot();setTimeout(()=>{if(getComputedStyle($('#content')).visibility==='hidden'){$('#loader').style.display='none';show();U.uIntro.value=1;if(cam)cam.position.z=12}},12000);
 </script></body></html>
