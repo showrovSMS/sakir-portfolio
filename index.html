@@ -282,9 +282,9 @@ section{position:relative}
 #cases .case{margin-top:5rem}
 @media(min-width:1024px){.case>.shot{position:static;margin:0}#cases .case{margin-top:8rem}.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8rem}}
 #services .tools{margin:6rem 0}@media(min-width:1024px){#services .tools{margin:9rem 0}}
-.shot img{animation:pan 16s ease-in-out infinite alternate}
+.shot.play img{animation:pan 16s ease-in-out infinite alternate}
 @keyframes pan{0%,8%{object-position:50% 0}92%,100%{object-position:50% 100%}}
-@media(prefers-reduced-motion:reduce){.shot img{animation:none}}
+@media(prefers-reduced-motion:reduce){.shot.play img{animation:none}}
 @media(min-width:1024px){#cases .case{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);column-gap:6rem}#cases .more{gap:5rem}}
 @media(max-width:990px){#work .stl{height:40vh;height:40svh}#work .wp{min-height:calc(100vh - 40vh - 64px);min-height:calc(100svh - 40svh - 64px)}}
 .ci a{min-width:0;overflow-wrap:anywhere}
@@ -613,6 +613,7 @@ gsap.registerPlugin(ScrollTrigger);
 $$('.strip').forEach(s=>{s.innerHTML=s.innerHTML.repeat(4);const r=s.dataset.direction=='reverse',tw=gsap.fromTo(s,{xPercent:r?-25:0},{xPercent:r?0:-25,duration:+s.dataset.duration,repeat:-1,ease:'none'});if(RM)tw.pause();s.addEventListener('mouseenter',()=>gsap.to(tw,{timeScale:.15,duration:.5,ease:'power3.out'}));s.addEventListener('mouseleave',()=>gsap.to(tw,{timeScale:1,duration:.5,ease:'power3.out'}))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.append(mk(+e.target.dataset.i))}}),{rootMargin:'500px'});$$('.ph').forEach(p=>io.observe(p));
 $('#cases').innerHTML=casesHTML();
+const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.4)e.target.classList.add('play');else if(!e.isIntersecting)e.target.classList.remove('play')}),{threshold:[0,.4]});$$('#cases .shot').forEach(f=>po.observe(f));
 const title=$('#main-title'),desc=$('#main-description'),tCh=[],dCh=[];
 /* sequencing: a group's title starts first, its text follows ~.4s later; items entering together cascade by .12s */
 const gd=el=>{if(RM)return 0;const g=el.closest('.job,.case,.cols>div,section')||document.body,l=g.querySelector('.words-splitted'),n=gsap.ticker.time;let d=0;
@@ -645,17 +646,19 @@ if(cur.d){const k=595/cur.d.naturalWidth,full=cur.d.naturalHeight*k,off=Math.max
 /* short screenshot (no full page captured yet): the lower display shows a soft reflection instead of a blank */
 if(!cur.d||cur.d.naturalHeight*595/cur.d.naturalWidth<500){x.save();x.globalAlpha=.22;x.translate(0,746);x.scale(1,-1);x.drawImage(cur.d||cur,0,0,595,373);x.restore()}
 if(gl_>.02&&!RM){bc.clearRect(0,0,595,747);bc.drawImage(page,0,0);x.fillStyle='#120f0b';x.fillRect(0,0,595,747);const k=gl_*gl_,tw=595/10,th=747/12;for(let r=0;r<12;r++)for(let c=0;c<10;c++){const n=Math.sin(c*12.9+r*78.2)*43758.5,m=n-Math.floor(n),a=m*6.283;x.globalAlpha=1-k*m;x.drawImage(buf,c*tw,r*th,tw,th,c*tw+Math.cos(a)*k*90*m,r*th+Math.sin(a)*k*90*m,tw+.5,th+.5)}x.globalAlpha=1;gl_*=.9}
-px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(34,0);px.arcTo(300,0,300,650,34);px.arcTo(300,650,0,650,34);px.arcTo(0,650,0,0,34);px.arcTo(0,0,300,0,34);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(cur,295,44,210,456,0,0,300,650);px.restore()}
-function render(t){const W=cv.width,H=cv.height,sm=innerWidth<991,pad=(sm?34:90)*dpr,sc=Math.min(W/1860,(H-pad)/1280),ox=(W-1860*sc)/2,oy=(H-pad-1280*sc)/2+(RM?0:Math.sin(t*1.2)*7*sc);
+px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(cur,295,44,210,456,0,0,300,650);px.restore()}
+function render(t){const W=cv.width,H=cv.height,sm=innerWidth<991,pad=(sm?34:90)*dpr,sc=Math.min(W/1860,(H-pad)/1280)*(innerWidth>=1280?.85:1),ox=(W-1860*sc)/2,oy=(H-pad-1280*sc)/2+(RM?0:Math.sin(t*1.2)*7*sc);
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(sc,0,0,sc,ox+(RM?0:mx*14*dpr),oy+(RM?0:my*9*dpr));box={sc,ox,oy};
 const glow=g.createRadialGradient(850,1200,0,850,1200,800);glow.addColorStop(0,'rgba(217,150,100,.28)');glow.addColorStop(1,'rgba(217,150,100,0)');g.fillStyle=glow;g.fillRect(-60,400,1860,1600);
 if(!lap.naturalWidth)return;g.drawImage(lap,0,0,1696,1240);
 g.drawImage(page,0,0,595,373,251,53,1190,747);
 /* bottom display is seen at an angle, so draw it in thin strips */
 for(let i=0;i<90;i++){const f=i/90,y=849+f*348,l=246-109*f,r=1449+111*f;g.drawImage(page,0,373+f*374,595,374/90,l,y,r-l,348/90+1)}
-/* phone: copper rim, floating in front */
-const py=450+(RM?0:Math.sin(t*1.5+2)*16),rim=(a,b,w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a+50,b);g.arcTo(a+w,b,a+w,b+h,50);g.arcTo(a+w,b+h,a,b+h,50);g.arcTo(a,b+h,a,b,50);g.arcTo(a,b,a+w,b,50);g.fill()};
-g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=60*sc;rim(1420,py,370,772,'#c98a5e');g.shadowBlur=0;rim(1427,py+7,356,758,'#14100c');g.drawImage(phc,1440,py+20,330,732)}
+/* phone in the same language as the laptop: graphite metal edge, tight corners, black glass */
+const py=450+(RM?0:Math.sin(t*1.5+2)*16),rr=(a,b,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.fill()},
+edge=g.createLinearGradient(1420,0,1790,0);[[0,'#2b2620'],[.025,'#a2968a'],[.07,'#4a433b'],[.93,'#4a433b'],[.975,'#8d8276'],[1,'#25201b']].forEach(q=>edge.addColorStop(q[0],q[1]));
+rr(1420,py,370,772,34,edge);rr(1427,py+5,356,760,29,'#0b0a09');g.drawImage(phc,1439,py+18,332,734);rr(1570,py+9,70,5,2,'#2a2622')}
+
 function setI(i){if(i===idx)return;idx=i;t0=performance.now()/1000;ind.forEach((e,k)=>e.classList.toggle('on',k<=i));slt.textContent=`Project ${i+1} of ${P.length}`;panels.forEach((p,k)=>p.classList.toggle('on',k===i));gl_=1;fx(i)}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;dpr=Math.min(devicePixelRatio,2);cv.width=w*dpr;cv.height=h*dpr}
 size();addEventListener('resize',size);
