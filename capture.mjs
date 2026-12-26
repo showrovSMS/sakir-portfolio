@@ -1,34 +1,44 @@
-// Takes desktop + mobile hero screenshots into ./shots
-// Run in this folder:  npm i playwright && npx playwright install chromium && node capture.mjs
+// Screenshots every project / case study link found in index.html into ./shots
+// Only new links are captured. To retake everything: FORCE=1 node capture.mjs
 import { chromium, devices } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const sites = {
-  medvirtual: 'https://www.medvirtual.ai/',
-  nova: 'https://ai-chatbot-nine-mocha-34.vercel.app/demo',
-  rlsiteworx: 'https://www.rlsiteworx.com/',
-  storerepublic: 'https://storerepublic.com/',
-  // tidefold: 'https://tidefold-five.vercel.app/',  // already included; uncomment to retake
-};
+const html = readFileSync('index.html', 'utf8');
+const data = html.slice(html.indexOf('const lk='), html.indexOf('function casesHTML'));
+const { P, CS, cover, file } = new Function(data + 'return {P,CS,cover,file}')();
+const urls = [...new Set([...P.map(cover), ...CS.map(c => c[8])].filter(Boolean))];
+
 const views = {
-  desktop: { viewport: { width: 1440, height: 900 } },
-  mobile: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, defaultBrowserType: undefined },
+  desktop: { options: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.6 }, max: 4500 },
+  mobile: { options: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5 }, max: 3000 },
 };
 
 mkdirSync('shots', { recursive: true });
+const done = existsSync('shots/done.json') ? JSON.parse(readFileSync('shots/done.json', 'utf8')) : [];
 const browser = await chromium.launch();
-for (const [name, url] of Object.entries(sites)) {
-  for (const [view, options] of Object.entries(views)) {
+for (const url of urls) {
+  const name = file(url);
+  if (done.includes(name) && !process.env.FORCE) continue;
+  let ok = true;
+  for (const [view, { options, max }] of Object.entries(views)) {
     const page = await browser.newPage(options);
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 60000 });
-      await page.waitForTimeout(8000); // let loaders and intro animations finish
-      await page.screenshot({ path: `shots/${name}-${view}.jpg`, type: 'jpeg', quality: 82 });
+      await page.waitForTimeout(6000);
+      for (let y = 0; y < max; y += 500) { await page.mouse.wheel(0, 500); await page.waitForTimeout(250); }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(1500);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      const width = options.viewport.width;
+      await page.screenshot({ path: `shots/${name}-${view}.jpg`, type: 'jpeg', quality: 78, fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(height, max) } });
       console.log('saved', name, view);
     } catch (e) {
+      ok = false;
       console.log('failed', name, view, e.message);
     }
     await page.close();
   }
+  if (ok && !done.includes(name)) done.push(name);
 }
 await browser.close();
+writeFileSync('shots/done.json', JSON.stringify(done, null, 2));
