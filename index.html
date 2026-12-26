@@ -282,6 +282,11 @@ section{position:relative}
 #cases .case{margin-top:5rem}
 @media(min-width:1024px){.case>.shot{position:static;margin:0}#cases .case{margin-top:8rem}.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8rem}}
 #services .tools{margin:6rem 0}@media(min-width:1024px){#services .tools{margin:9rem 0}}
+.shot img{animation:pan 16s ease-in-out infinite alternate}
+@keyframes pan{0%,8%{object-position:50% 0}92%,100%{object-position:50% 100%}}
+@media(prefers-reduced-motion:reduce){.shot img{animation:none}}
+@media(min-width:1024px){#cases .case{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);column-gap:6rem}#cases .more{gap:5rem}}
+@media(max-width:990px){#work .stl{height:40vh;height:40svh}#work .wp{min-height:calc(100vh - 40vh - 64px);min-height:calc(100svh - 40svh - 64px)}}
 .tr{display:flex;padding:.4rem 0}.tr ul{display:flex;flex:none;min-width:100%;justify-content:space-around;list-style:none;margin:0;padding:0;animation:tm 38s linear infinite}
 .tr li{font:600 clamp(24px,3.4vw,44px)/1.2 var(--fo);white-space:nowrap;padding:0 1.4rem}.tr li:nth-child(even){color:#d9b892}.tr li{display:flex;align-items:center;gap:.5em;font-size:clamp(20px,2.4vw,30px)}.tr svg{width:1.15em;height:1.15em;fill:currentColor}
 .tr.rv2 ul{animation-direction:reverse}.tools:hover ul{animation-play-state:paused}
@@ -674,13 +679,13 @@ const g=x.createRadialGradient(320,200,120,320,200,420);g.addColorStop(0,'rgba(0
 if(gl_>.02){for(let k=0;k<10;k++){x.fillStyle=`rgba(255,120,40,${.5*gl_})`;x.fillRect(0,rnd()*400,640,2+rnd()*8*gl_)}gl_*=.9}
 x.font='600 15px Montserrat,sans-serif';x.fillStyle='#ffc48a';x.shadowColor='#ff5a10';x.shadowBlur=8;x.fillText(`> project_${String(idx+1).padStart(2,'0')}.exe`,14,388);x.shadowBlur=0;tex.needsUpdate=true}
 function setI(i){if(i===idx)return;idx=i;t0=performance.now()/1000;ind.forEach((e,k)=>e.classList.toggle('on',k<=i));slt.textContent=`Project ${i+1} of ${P.length}`;panels.forEach((p,k)=>p.classList.toggle('on',k===i));gl_=1;fx(i)}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;const d=w/h<.8?5.2:w/h<1.3?4.4:3.9;cam.position.set(0,.55,d);cam.lookAt(0,.2,0);cam.updateProjectionMatrix()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;const d=Math.max(2.85,1.22/(.4617*w/h));cam.position.set(0,.55,d);cam.lookAt(0,.16,0);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster(),u=cover(P[Math.max(0,idx)]);ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);if(u&&ray.intersectObject(scr).length)window.open(u,'_blank','noopener')});
 function loop(now){if(!vis)return;requestAnimationFrame(loop);const dt=Math.min(now-(last||now),50);last=now;const t=now/1000;
 const mobv=innerWidth<991;
-if(mobv){const sb=cv.getBoundingClientRect().bottom,thr=sb+.72*(innerHeight-sb);let kk=0;for(let q=0;q<panels.length;q++){if(panels[q].getBoundingClientRect().top<=thr)kk=q;else break}const r=panels[kk].getBoundingClientRect();fl=kk+cl((thr-r.top)/Math.max(1,r.height));setI(kk)}
-else{const p0=panels[0].getBoundingClientRect();fl=(innerHeight/2-p0.top)/p0.height;setI(Math.max(0,Math.min(P.length-1,Math.floor(fl))))}
+if(mobv){const sb=cv.getBoundingClientRect().bottom,thr=sb+.72*(innerHeight-sb);let kk=0;for(let q=0;q<panels.length;q++){if(panels[q].getBoundingClientRect().top<=thr)kk=q;else break}const r=panels[kk].getBoundingClientRect();fl=kk+cl((thr-r.top)/Math.max(1,r.height));setI(kk);panels.forEach(p=>{const c=Math.max(0,sb-p.getBoundingClientRect().top);p.style.clipPath=c?`inset(${c}px -40px 0 -40px)`:''})}
+else{panels.forEach(p=>p.style.clipPath='');const p0=panels[0].getBoundingClientRect();fl=(innerHeight/2-p0.top)/p0.height;setI(Math.max(0,Math.min(P.length-1,Math.floor(fl))))}
 const k=1-Math.pow(.915,dt/16.7),tr=-.28+.18*Math.sin(fl*1.1)+Ra.x*.1,tx=.14+.05*Math.cos(fl*1.3)-Ra.y*.06;ry+=(tr-ry)*k;rx+=(tx-rx)*k;pc.rotation.y=ry;pc.rotation.x=rx;if(!RM){pc.position.y=-.3+Math.sin(t*1.4)*.012;pc.rotation.z=Math.sin(t*.9)*.012}
 gl2.intensity=.9+.15*Math.sin(t*7)+gl_*.8;led.material.color.setRGB(1,.42+.18*Math.sin(t*3),.16);dled.material.color.setRGB(gl_>.05?1:.23,gl_>.05?.5:.13,.08);if(now-tl>41){tl=now;draw(t)}ren.render(sc,cam)}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=0;requestAnimationFrame(loop)}else if(!v)vis=false},{threshold:0}).observe(st);
