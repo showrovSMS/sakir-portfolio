@@ -26,9 +26,9 @@ jobs:
       - name: Take screenshots
         run: |
           cp capture.mjs index.html "$RUNNER_TEMP/pw/"
-          cp -r shots "$RUNNER_TEMP/pw/" 2>/dev/null || true
+          if [ "${{ inputs.force }}" != "true" ]; then cp -r shots "$RUNNER_TEMP/pw/" 2>/dev/null || true; fi
           (cd "$RUNNER_TEMP/pw" && FORCE="${{ inputs.force && '1' || '' }}" node capture.mjs)
-          mkdir -p shots && cp "$RUNNER_TEMP"/pw/shots/*.jpg "$RUNNER_TEMP"/pw/shots/done.json shots/
+          mkdir -p shots && if [ "${{ inputs.force }}" = "true" ]; then rm -f shots/*.jpg; fi && cp "$RUNNER_TEMP"/pw/shots/*.jpg "$RUNNER_TEMP"/pw/shots/done.json shots/
       - name: Save to the repository
         run: |
           git config user.name "github-actions[bot]"
