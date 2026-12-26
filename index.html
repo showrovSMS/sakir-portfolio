@@ -275,12 +275,13 @@ section{position:relative}
 @media(min-width:1024px){.case{border-top:0;padding-top:0;margin-top:4rem}.case::before{content:"";grid-column:2;height:1px;margin-bottom:2rem;background:var(--muted)}}
 .tools{overflow:hidden;margin:5rem 0;border-block:1px solid rgba(244,236,226,.14);padding:1.25rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 #cases{padding-bottom:0;margin-bottom:0}#services{padding-top:0}
-.case{padding-bottom:0}.case>.shot{position:static;margin-bottom:1.5rem}.shot>a{display:grid;grid-template-columns:minmax(0,1fr) 22%;gap:12px;padding:0}
-.shot .sph{position:relative;width:auto}.shot .sph img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.case{padding-bottom:0}.case>.shot{position:static;margin-bottom:1.5rem}
 .res{margin-top:1.2rem;color:var(--body)}.res b{color:#d9b892;margin-right:.4em}
 .case details{margin-top:1rem;color:var(--body)}.case summary{cursor:pointer;color:var(--text);text-decoration:underline;text-underline-offset:4px}.case details p{margin-top:.7rem}
-.more{margin-top:4rem;border-top:1px solid var(--muted)}.more>div{padding:1.2rem 0;border-bottom:1px solid rgba(244,236,226,.14)}.more h4{font:600 26px/1.2 var(--fo)}.more p{color:var(--body);margin-top:.3rem}
-@media(min-width:1024px){.case>.shot{position:static;margin:0}.more>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:3.5rem}}
+.more{display:grid;gap:3rem;margin-top:6rem}.more>div{border-top:1px solid var(--muted);padding-top:1.5rem}.more h4{font:600 26px/1.2 var(--fo);margin-bottom:.6rem}.more p{color:var(--body);margin-top:.3rem}
+#cases .case{margin-top:5rem}
+@media(min-width:1024px){.case>.shot{position:static;margin:0}#cases .case{margin-top:8rem}.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8rem}}
+#services .tools{margin:6rem 0}@media(min-width:1024px){#services .tools{margin:9rem 0}}
 .tr{display:flex;padding:.4rem 0}.tr ul{display:flex;flex:none;min-width:100%;justify-content:space-around;list-style:none;margin:0;padding:0;animation:tm 38s linear infinite}
 .tr li{font:600 clamp(24px,3.4vw,44px)/1.2 var(--fo);white-space:nowrap;padding:0 1.4rem}.tr li:nth-child(even){color:#d9b892}.tr li{display:flex;align-items:center;gap:.5em;font-size:clamp(20px,2.4vw,30px)}.tr svg{width:1.15em;height:1.15em;fill:currentColor}
 .tr.rv2 ul{animation-direction:reverse}.tools:hover ul{animation-play-state:paused}
@@ -452,7 +453,7 @@ return `<div class="container"><div class="cs"><h2 class="title s words-splitted
 /* ten distinct concept mockups, drawn procedurally (illustrative, not client screenshots) */
 /* replaces a mockup with real desktop + mobile screenshots once they load; keeps the mockup if a file is missing */
 function pane(x,img,fx,fy,fw,fh,p){x.fillStyle='#0c0a07';x.fillRect(fx-3,fy-3,fw+6,fh+6);if(!img.naturalWidth)return;const k=fw/img.naturalWidth,sh=Math.min(img.naturalHeight,fh/k);x.drawImage(img,0,(img.naturalHeight-sh)*p,img.naturalWidth,sh,fx,fy,fw,sh*k)}
-function screens(x,c,p){const W=x.canvas.width,H=x.canvas.height,u=W/640;x.fillStyle='#120f0b';x.fillRect(0,0,W,H);pane(x,c.d,14*u,14*u,448*u,344*u,p);pane(x,c.m,476*u,14*u,150*u,344*u,p);x.fillStyle='#f4ece2';x.font=`600 ${14*u}px Montserrat,sans-serif`;x.textAlign='right';x.fillText(c.host,626*u,388*u);x.textAlign='left'}
+function screens(x,c,p){const W=x.canvas.width,H=x.canvas.height,u=W/640;x.fillStyle='#120f0b';x.fillRect(0,0,W,H);pane(x,c.d,0,0,W,H,p);pane(x,c.m,496*u,104*u,128*u,278*u,p);x.font=`600 ${14*u}px Montserrat,sans-serif`;x.fillStyle='rgba(12,10,7,.82)';x.fillRect(0,0,x.measureText(c.host).width+28*u,28*u);x.fillStyle='#f4ece2';x.fillText(c.host,14*u,19*u)}
 function addShot(c,i){const url=cover(P[i]);if(!url||location.protocol==='file:')return;const d=new Image(),m=new Image(),f='shots/'+file(url);
 const paint=()=>{if(!d.naturalWidth)return;c.d=d;c.m=m;c.host=host(url);screens(c.getContext('2d'),c,0);c.dataset.real='1';c.setAttribute('aria-label','Live site screenshot: '+c.host)};
 d.onload=m.onload=paint;d.src=f+'-desktop.jpg';m.src=f+'-mobile.jpg'}
