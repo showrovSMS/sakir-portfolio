@@ -1,7 +1,7 @@
 // Screenshots every project / case study link found in index.html into ./shots
 // Only new links are captured. To retake everything: FORCE=1 node capture.mjs
 import { chromium, devices } from 'playwright';
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
 const data = html.slice(html.indexOf('const lk='), html.indexOf('function casesHTML'));
@@ -41,4 +41,8 @@ for (const url of urls) {
   if (ok && !done.includes(name)) done.push(name);
 }
 await browser.close();
+if (process.env.FORCE) { // remove screenshots of links that no longer exist
+  const keep = new Set(urls.flatMap(u => [`${file(u)}-desktop.jpg`, `${file(u)}-mobile.jpg`]));
+  for (const f of readdirSync('shots')) if (f.endsWith('.jpg') && !keep.has(f)) rmSync(`shots/${f}`);
+}
 writeFileSync('shots/done.json', JSON.stringify(done, null, 2));
