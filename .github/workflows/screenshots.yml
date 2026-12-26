@@ -1,6 +1,13 @@
 name: Capture screenshots
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Retake all screenshots
+        type: boolean
+        default: false
+  push:
+    paths: [index.html, capture.mjs]
 permissions:
   contents: write
 jobs:
@@ -18,14 +25,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Take screenshots
         run: |
-          cp capture.mjs "$RUNNER_TEMP/pw/"
+          cp capture.mjs index.html "$RUNNER_TEMP/pw/"
           cp -r shots "$RUNNER_TEMP/pw/" 2>/dev/null || true
-          (cd "$RUNNER_TEMP/pw" && node capture.mjs)
-          mkdir -p shots && cp "$RUNNER_TEMP"/pw/shots/*.jpg shots/
+          (cd "$RUNNER_TEMP/pw" && FORCE="${{ inputs.force && '1' || '' }}" node capture.mjs)
+          mkdir -p shots && cp "$RUNNER_TEMP"/pw/shots/*.jpg "$RUNNER_TEMP"/pw/shots/done.json shots/
       - name: Save to the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add shots
           git diff --cached --quiet || git commit -m "Update site screenshots"
-          git push
+          git pull --rebase && git push
