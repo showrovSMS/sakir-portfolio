@@ -20,6 +20,7 @@ list.forEach(([sector, name, summary, tags, challenge, approach, result, label, 
     heading: `${first} <span>${rest.join(' ')}</span>`, tags: tags.map(t => `<i>${t}</i>`).join(''),
     platform: tags[0], focus: tags.slice(1).join(', '), host: host(live),
     desktop: shot(live, 'desktop'), mobile: shot(live, 'mobile'),
+    role: id.startsWith('medvirtual') ? 'Webflow Developer, full-time remote at MedVirtual' : id.startsWith('growmodo') ? 'Webflow Developer, full-time remote at Growmodo' : id.startsWith('store') ? 'Frontend Developer, full-time on-site at Store Republic' : 'Own demo project',
     about: extra[id]?.about ?? summary, features: (extra[id]?.features ?? tags).map(f => `<li class="rv">${f}</li>`).join(''),
   };
   writeFileSync(`case-studies/${id}.html`, tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ''));
