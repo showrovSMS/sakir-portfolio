@@ -975,4 +975,109 @@ const tl=gsap.timeline();tl.to('#content',{autoAlpha:1,duration:.5},0);
 tl.to('#hd',{opacity:1,duration:1,ease:'power4.out'},.6).from('#hd',{y:-50,duration:1,ease:'power4.out'},.6);tl.call(()=>{navReady=true},null,1.7);
 tl.call(()=>{const h=gsap.timeline();h.set(title,{opacity:1},0).from(tCh,{y:200,rotate:15,duration:1,stagger:.03,ease:'power4.out'},0).set(desc,{opacity:1},.25).from(dCh,{y:50,rotate:15,opacity:0,duration:.5,stagger:{amount:.5},ease:'power4.out'},.25).to(['.hb','.hn'],{opacity:1,duration:.8,stagger:.15},.75)},null,0)}
 boot();setTimeout(()=>{if(getComputedStyle($('#content')).visibility==='hidden'){$('#loader').style.display='none';show();U.uIntro.value=1;U.uScan.value=9;U.uBoost.value=1;if(cam)cam.position.z=12}},12000);
-</script></body></html>
+</script><style id="xv-css">
+@media(min-width:1024px){#craft .xdemo{height:420px}}
+#craft .xdemo{display:block;min-width:0;background:#120f0b;border:1px solid rgba(244,236,226,.18);border-radius:14px;overflow:hidden}
+.xv{height:376px;box-sizing:border-box;padding:16px;display:grid;gap:12px;color:#f4ece2;font-size:12px;line-height:1.35;overflow:hidden}
+.xv *{box-sizing:border-box;min-width:0}
+.xv .bx{border:1px solid rgba(244,236,226,.14);border-radius:10px;background:rgba(244,236,226,.03);padding:10px 12px;overflow:hidden}
+.xv small{color:#b9a993;font-size:11px}
+.xv .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(244,236,226,.09);white-space:nowrap}
+.xv .row span{overflow:hidden;text-overflow:ellipsis}
+.xv .pill{font-size:10px;color:#d9b892;border:1px solid rgba(217,184,146,.4);border-radius:99px;padding:1px 8px}
+.xv .big{display:block;font:700 26px/1.1 var(--fo);color:#d9b892;font-variant-numeric:tabular-nums}
+.xv .ph{display:block;border-radius:5px;background:rgba(244,236,226,.11);height:8px}
+.xv svg{display:block;width:100%;fill:none;overflow:visible}
+.xv .ln{stroke:#d9b892;stroke-width:2;stroke-dasharray:1;stroke-linecap:round}
+.v0{grid-template-columns:1fr 1.15fr;grid-template-rows:1fr auto}
+.v0 .hero{height:104px;border-radius:8px;background:linear-gradient(120deg,#c47a52,#d9b892);margin:10px 0}
+.v0 .cards,.v3 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v0 .cards i{height:62px;border-radius:7px;background:rgba(244,236,226,.09)}
+.v0 .flow{grid-column:1/-1}.v0 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v1{grid-template-columns:1.25fr 1fr;grid-template-rows:1fr auto}
+.v1 .code{grid-column:1/-1;font:11px/1.7 ui-monospace,monospace;white-space:pre;color:#b9a993}
+.v1 .code b{color:#c47a52;font-weight:500}.v1 .code em{color:#d9b892;font-style:normal}
+.v1 text,.v3 text{fill:#f4ece2;font:11px var(--fm)}
+.v2{grid-template-columns:1fr 1fr}
+.v2 p{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(244,236,226,.08)}
+.v2 p.me{margin-left:24px;background:rgba(196,122,82,.28)}
+.v2 .step{position:relative;margin:0 0 14px 22px;padding:9px 10px;border:1px solid rgba(217,184,146,.3);border-radius:9px}
+.v2 .step::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#c47a52}
+.v2 .step:not(:last-child)::after{content:"";position:absolute;left:-15px;top:65%;height:100%;border-left:1px dashed #b9a993}
+.v2 .step small{display:block}
+.v3{grid-template-rows:auto 1fr}
+.v3 .g svg{width:72px;margin:4px auto}.v3 .g .bx{text-align:center;white-space:nowrap}
+.v3 .low{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.v3 .bar{height:8px;border-radius:5px;background:#d9b892;margin:4px 0 10px;transform-origin:left}
+.xv .row,.v2 .step{transition:background .4s,border-color .4s,padding .4s}.xv .row.lit{background:rgba(217,184,146,.12);padding-inline:6px}.v2 .step.lit{background:rgba(217,184,146,.14);border-color:#d9b892}
+.v1{display:flex;flex-direction:column;gap:10px}
+.v1 button{font:inherit;color:#b9a993;background:none;border:1px solid rgba(244,236,226,.18);border-radius:8px;padding:5px 10px;cursor:pointer;text-align:left;transition:color .3s,background-color .3s,border-color .3s}
+.v1 button.on{color:#120f0b;background:#d9b892;border-color:#d9b892}
+.v1 .top,.v1 .mid{display:flex;gap:8px}.v1 .top small{margin-left:auto;align-self:center}
+.v1 .mid{flex:1;min-height:0}.v1 .stage{flex:1;display:flex;justify-content:center}
+.v1 .site{width:100%;transition:width .7s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;gap:6px;padding:8px}
+.v1 [data-k]{border:1px dashed transparent;border-radius:7px;padding:6px;transition:background-color .3s,border-color .3s}
+.v1 [data-k].hit{border-color:#d9b892;background:rgba(217,184,146,.12)}
+.v1 .nv{display:flex;justify-content:space-between;font-size:10px}
+.v1 .hr{background-image:linear-gradient(120deg,rgba(196,122,82,.35),transparent)}
+.v1 .gd{flex:1;min-height:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}
+.v1 .gd i{font-style:normal;font-size:10px;padding:18px 6px 5px;border-radius:6px;background:rgba(244,236,226,.09);white-space:nowrap;overflow:hidden}
+.v1 .tree{width:112px;display:flex;flex-direction:column;gap:6px}
+.v1 .code{font:11px/1.6 ui-monospace,monospace;white-space:pre-wrap;color:#d9b892;height:74px;flex:none}
+@media(max-width:1023px){
+#craft .xdemo{margin-top:1.2rem;text-align:left}
+.xv{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:12px}
+.v0>.bx:nth-child(2){display:none}
+.v3 .g{gap:6px}.v3 .g .bx{padding:8px 4px}.v3 .g small{white-space:normal}.v3 .g svg{width:54px}.v3 .big{font-size:21px}
+.v3 .low{grid-template-columns:minmax(0,1fr)}
+.v1 .mid{flex-direction:column}.v1 .tree{width:auto;flex-direction:row;flex-wrap:wrap}
+}
+</style>
+<script>
+(()=>{
+const row=(a,b)=>`<div class="row" data-r><span>${a}</span><em class="pill">${b}</em></div>`,ph=w=>`<i class="ph" style="width:${w}%"></i>`;
+const gauge=(n,v,u,d,p)=>`<div class="bx" data-r><small>${n}</small><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="rgba(244,236,226,.12)" stroke-width="5"/><path class="ln" pathLength="1" data-draw="${p}" style="stroke-dashoffset:${1-p}" d="M30 5a25 25 0 1 1-.01 0"/></svg><b class="big"><span data-n="${v}" data-d="${d}">${v}</span>${u}</b></div>`;
+const node=(x,y,t)=>`<g data-r><rect x="${x}" y="${y}" width="68" height="28" rx="7" fill="#120f0b" stroke="#d9b892"/><text x="${x+34}" y="${y+18}" text-anchor="middle">${t}</text></g>`;
+const V=[
+['CMS and live sites','portfolio data',
+`<div class="bx"><b>Live sites</b>${row('medvirtual.ai','Live')}${row('rlsiteworx.com','Live')}${row('storerepublic.com','Live')}${row('bedrockfwm.com','Live')}${row('hotelmilosresort.com','Live')}</div>
+<div class="bx" data-r><small>Website preview</small><div class="hero" data-r></div>${ph(70)}<br>${ph(45)}<br><div class="cards"><i data-r></i><i data-r></i><i data-r></i></div></div>
+<div class="flow g3">${[['7+','years building'],['17','site links shown'],['3','Webflow certificates']].map(a=>`<div class="bx" data-r><b class="big">${a[0]}</b><small>${a[1]}</small></div>`).join('')}</div>`],
+['Interactive preview and code','try it',
+`<div class="top">${['Desktop','Tablet','Mobile'].map((t,i)=>`<button type="button" data-w="${[100,72,48][i]}" class="${i?'':'on'}">${t}</button>`).join('')}<small>Responsive</small></div>
+<div class="mid"><div class="stage"><div class="bx site"><div class="nv" data-k="0" data-r><b>Growmodo</b><span>Work  Contact</span></div><div class="hr" data-k="1" data-r><b class="big">+21%</b><small>page views in 2 months</small></div><div class="gd" data-k="2" data-r><i>MedVirtual</i><i>RL Siteworx</i><i>Store Republic</i></div></div></div>
+<div class="tree">${['Header','Hero','ProjectGrid'].map((t,i)=>`<button type="button" data-c="${i}" data-r>&lt;${t} /&gt;</button>`).join('')}</div></div>
+<div class="bx code" data-r></div>`],
+['AI assistant and lead workflow','example flow',
+`<div class="bx"><b>Assistant</b><p class="me" data-r>How much is a website?</p><p data-r>It depends on pages and features. What are you building?</p><p class="me" data-r>An online store.</p><p data-r>Great. Shall I book a short call?</p></div>
+<div><b>Lead pipeline</b> <small>5 live demos</small><br><br>${[['New lead','Captured from chat'],['Qualified','Budget and scope noted'],['Booked','Call added to calendar'],['Follow-up','Summary sent']].map(a=>`<div class="step" data-r>${a[0]}<small>${a[1]}</small></div>`).join('')}</div>`],
+['Performance and SEO audit','portfolio data',
+`<div class="g">${gauge('Better load time',70,'%',0,.7)}${gauge('More engagement',85,'%',0,.85)}${gauge('Growmodo views',21,'%',0,.21)}</div>
+<div class="low"><div class="bx"><b>SEO on this portfolio</b>${row('Meta description','Added')}${row('Canonical URL','Added')}${row('Social share image','Added')}${row('Sitemap and robots.txt','Added')}</div>
+<div class="bx" data-r><small>Store Republic load time (before = 100)</small><br><br>Before<div class="bar" data-bar style="background:#c47a52"></div>After: 30<div class="bar" data-bar style="width:30%"></div><b class="big"><span data-n="70" data-d="0">70</span>% better</b></div></div>`]];
+document.querySelectorAll('#craft .xdemo').forEach(d=>{const i=+(d.className.match(/\bd(\d)/)||[])[1],v=V[i];if(!v)return;
+d.innerHTML=`<div class="xbar"><i></i><i></i><i></i><b>${v[0]}</b><em>${v[1]}</em></div><div class="xv v${i}">${v[2]}</div>`;
+let tl,was=false,touched=0;
+const all=s=>d.querySelectorAll(s),size=b=>{all('[data-w]').forEach(e=>e.classList.toggle('on',e===b));d.querySelector('.site').style.width=b.dataset.w+'%'},
+pick=k=>{all('[data-c],[data-k]').forEach(e=>e.classList.toggle(e.dataset.c?'on':'hit',(e.dataset.c||e.dataset.k)==k));d.querySelector('.code').textContent=['<header>\n  <Logo /> <NavLinks />\n</header>','<Hero\n  stat="+21%" label="page views" />','{projects.map(p =>\n  <Card key={p.id} {...p} />)}'][k]};
+if(i===1){d.removeAttribute('aria-hidden');pick(1);all('[data-w]').forEach(b=>b.onclick=()=>{touched=Date.now();size(b)});all('[data-c]').forEach(b=>b.onclick=b.onmouseenter=()=>{touched=Date.now();pick(b.dataset.c)})}
+let loop;
+const reset=()=>{if(tl)tl.kill();if(loop)loop.kill();gsap.set(all('.xv>*,[data-r],[data-bar],.cards i,.gd i,.big'),{clearProps:'opacity,visibility,transform'});all('.lit').forEach(e=>e.classList.remove('lit'));all('[data-n]').forEach(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d))};
+const light=(t,q,at,gap)=>all(q).forEach((e,k,l)=>t.call(()=>l.forEach(x=>x.classList.toggle('lit',x===e)),null,at+k*gap));
+const draw=(t,at)=>{all('[data-draw]').forEach(e=>t.fromTo(e,{strokeDashoffset:1},{strokeDashoffset:1-e.dataset.draw,duration:1.4,ease:'power2.inOut',immediateRender:false},at));
+all('[data-n]').forEach(e=>t.fromTo(e,{textContent:0},{textContent:+e.dataset.n,duration:1.4,ease:'power2.out',immediateRender:false,snap:{textContent:1/10**e.dataset.d}},at));
+all('[data-bar]').forEach(e=>t.fromTo(e,{scaleX:0},{scaleX:1,duration:1.2,ease:'power3.out',immediateRender:false},at))};
+const wave=(t,q,at)=>t.to(all(q),{y:-6,duration:.45,ease:'sine.inOut',stagger:.15,yoyo:true,repeat:1},at);
+const play=on=>{if(on===was)return;was=on;if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;reset();if(!on)return;
+gsap.fromTo(d,{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.6,ease:'power3.out',overwrite:true});
+tl=gsap.timeline().from(all('[data-r]'),{autoAlpha:0,y:12,duration:.5,stagger:.08,ease:'power3.out'},.15);draw(tl,.3);
+loop=gsap.timeline({repeat:-1,delay:2.4});
+if(i===0){light(loop,'.row',0,1.1);wave(loop,'.cards i',.5);wave(loop,'.cards i',3.5);draw(loop,4);loop.to({}, {duration:.1},6)}
+if(i===1){[0,1,2].forEach(n=>loop.call(()=>{if(Date.now()-touched>6000){size(all('[data-w]')[n]);pick(n)}},null,n*2.2));wave(loop,'.gd i',1);wave(loop,'.gd i',5);loop.to({}, {duration:.1},6.5)}
+if(i===2){const m='.v2 p';loop.to(all(m),{autoAlpha:0,duration:.4},0).fromTo(all(m),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.45,stagger:1.1,immediateRender:false},.5);light(loop,'.step',.8,1.1);loop.to({}, {duration:.1},6.5)}
+if(i===3){light(loop,'.row',0,1.1);draw(loop,.2);wave(loop,'.g .big',2.5);loop.to({}, {duration:.1},6)}};
+new IntersectionObserver(es=>play(es[es.length-1].isIntersecting),{threshold:.15}).observe(d)});
+document.querySelectorAll('#craft [data-x]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),100)));
+})();
+</script>
+</body></html>
