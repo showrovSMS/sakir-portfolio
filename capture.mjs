@@ -22,6 +22,9 @@ for (const url of urls) {
   let ok = true;
   for (const [view, { options, max }] of Object.entries(views)) {
     const page = await browser.newPage({ ...options, reducedMotion: 'reduce' }); // fewer half-finished reveal animations
+    console.log('start', name, view, url);
+    // some pages freeze the browser: give each one 2 minutes, then close it and move on
+    const watchdog = setTimeout(() => page.close().catch(() => {}), 120000);
     try {
       const res = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
       if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}`); // do not save error pages
@@ -44,13 +47,15 @@ for (const url of urls) {
       ok = false;
       console.log('failed', name, view, e.message);
     }
-    await page.close();
+    clearTimeout(watchdog);
+    await page.close().catch(() => {});
   }
   if (ok && !done.includes(name)) done.push(name);
 }
-await browser.close();
+await Promise.race([browser.close(), new Promise(r => setTimeout(r, 10000))]);
 if (process.env.FORCE) { // remove screenshots of links that no longer exist
   const keep = new Set(urls.flatMap(u => [`${file(u)}-desktop.jpg`, `${file(u)}-mobile.jpg`]));
   for (const f of readdirSync('shots')) if (f.endsWith('.jpg') && !keep.has(f)) rmSync(`shots/${f}`);
 }
 writeFileSync('shots/done.json', JSON.stringify(done, null, 2));
+process.exit(0); // a frozen page must not keep the job running
