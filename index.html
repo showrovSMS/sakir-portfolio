@@ -1027,7 +1027,6 @@ boot();setTimeout(()=>{if(getComputedStyle($('#content')).visibility==='hidden')
 @media(max-width:1023px){
 #craft .xdemo{margin-top:1.2rem;text-align:left}
 .xv{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:12px}
-.v0>.bx:nth-child(2){display:none}
 .v3 .g{gap:6px}.v3 .g .bx{padding:8px 4px}.v3 .g small{white-space:normal}.v3 .g svg{width:54px}.v3 .big{font-size:21px}
 .v3 .low{grid-template-columns:minmax(0,1fr)}
 .v1 .mid{flex-direction:column}.v1 .tree{width:auto;flex-direction:row;flex-wrap:wrap}
@@ -1078,6 +1077,39 @@ if(i===2){const m='.v2 p';loop.to(all(m),{autoAlpha:0,duration:.4},0).fromTo(all
 if(i===3){light(loop,'.row',0,1.1);draw(loop,.2);wave(loop,'.g .big',2.5);loop.to({}, {duration:.1},6)}};
 new IntersectionObserver(es=>play(es[es.length-1].isIntersecting),{threshold:.15}).observe(d)});
 document.querySelectorAll('#craft [data-x]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),100)));
+})();
+</script>
+<style id="pv-css">
+#craft .xv.v0>.pv{display:flex;flex-direction:column;padding:0;min-height:230px}
+.pv .url{padding:6px 10px;font-size:10px;color:#b9a993;border-bottom:1px solid rgba(244,236,226,.12)}
+.pv .vp{position:relative;flex:1;min-height:0;overflow:hidden}
+.pv .mk{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:10px;transition:opacity .35s,transform .35s}
+.pv .vp.out .mk,.pv .vp.out img{opacity:0;transform:translateY(8px)}
+.pv .mn{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#b9a993;white-space:nowrap}.pv .mn b{color:#f4ece2;overflow:hidden}
+.pv .mh{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;padding:10px 12px;border-radius:8px;background:linear-gradient(120deg,#c47a52,#d9b892);color:#120f0b}
+.pv .mh strong{font:700 17px/1.15 var(--fo)}.pv .mh span{font-size:9px;background:#120f0b;color:#f4ece2;border-radius:99px;padding:3px 10px}
+.pv .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pv .cards i{font-style:normal;font-size:9px;text-align:center;padding:12px 2px;border-radius:7px;background:rgba(244,236,226,.09);white-space:nowrap;overflow:hidden}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .35s,transform .35s,object-position 5s ease-in-out}
+.pv img.go{object-position:50% 35%}
+</style>
+<script>
+(()=>{
+const S=[['medvirtual.ai','medvirtual','Virtual medical assistants',['Admin','Nursing','Care']],
+['rlsiteworx.com','rlsiteworx','Site utility and earthwork',['Utilities','Public works','Earthwork']],
+['storerepublic.com','storerepublic','Hosting and web development',['Hosting','Websites','Apps']],
+['bedrockfwm.com','bedrockfwm-com','Bedrock FWM',['About','Services','Contact']],
+['hotelmilosresort.com','hotelmilosresort-com','Hotel Milos Resort',['Rooms','Resort','Contact']]];
+document.querySelectorAll('#craft .xdemo.d0').forEach(d=>{const box=d.querySelector('.v0>.bx:nth-child(2)'),rows=[...d.querySelectorAll('.row')];if(!box)return;
+box.classList.add('pv');box.innerHTML='<div class="url"></div><div class="vp"></div>';
+const url=box.firstChild,vp=box.lastChild;let cur=-1,t;
+const draw=k=>{const [u,f,h,c]=S[k];url.textContent=u;
+vp.innerHTML=`<div class="mk"><div class="mn"><b>${u}</b><span>Menu</span></div><div class="mh"><strong>${h}</strong><span>Learn more</span></div><div class="cards">${c.map(x=>`<i>${x}</i>`).join('')}</div></div>`;
+const im=new Image();im.alt='';im.onload=()=>{if(cur!==k)return;vp.append(im);requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add('go')))};im.src=`shots/${f}-desktop.jpg`};
+const show=k=>{if(k===cur||!S[k])return;const first=cur<0;cur=k;clearTimeout(t);if(first)return draw(k);vp.classList.add('out');t=setTimeout(()=>{draw(k);vp.offsetWidth;vp.classList.remove('out')},350)};
+show(0);
+const mo=new MutationObserver(()=>{const k=rows.findIndex(r=>r.classList.contains('lit'));if(k>=0)show(k)});
+rows.forEach(r=>mo.observe(r,{attributes:true,attributeFilter:['class']}))});
 })();
 </script>
 </body></html>
