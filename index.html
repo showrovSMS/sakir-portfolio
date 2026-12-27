@@ -669,13 +669,14 @@ gsap.fromTo(f.wc,{yPercent:115,rotate:10,autoAlpha:0},{yPercent:0,rotate:0,autoA
 gsap.fromTo(f.hc,{yPercent:115,rotate:8,autoAlpha:0},{yPercent:0,rotate:0,autoAlpha:1,duration:.8,ease:'power4.out',stagger:.018,delay:.08});
 gsap.fromTo(f.rest,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,ease:'power3.out',stagger:.08,delay:.28,clearProps:'transform'})};
 const SLOT=7;let site,t0=0,idx=-1,fl=0,ry=-.28,rx=.14,vis=false,tl=0,last=0;
+const tall=v=>v.d.naturalHeight*595/v.d.naturalWidth;
 function screens2(t){const c0=mkc[Math.max(0,idx)],list=c0.shots||[],n=list.length;
 if(c0.more)c0.more();
 let cur=c0,q;
 if(n>1&&!RM){/* one site at a time: short pause, scroll to the bottom, short pause, next */
-const e=Math.max(0,t-t0),k=Math.floor(e/SLOT)%n;q=cl((e%SLOT-.8)/(SLOT-1.6));cur=list[k];
+const len=list.map(v=>Math.max(SLOT,Math.min(18,tall(v)/300)));let e=Math.max(0,t-t0)%len.reduce((a,b)=>a+b),k=0;while(e>=len[k])e-=len[k++];q=cl((e-.8)/(len[k]-1.6));cur=list[k];
 }
-else{const q0=RM?0:Math.max(0,t-t0-1)/16%2;q=q0<1?q0:2-q0;if(n)cur=list[0]}
+else{if(n)cur=list[0];const q0=RM?0:Math.max(0,t-t0-1)/Math.max(16,cur.d?tall(cur)/250:0)%2;q=q0<1?q0:2-q0}
 const label=`Project ${idx+1} of ${P.length}`+(n>1&&cur.host?` · ${cur.host}`:'');if(slt.textContent!==label)slt.textContent=label;
 site=cur.url;
 const key=idx+':'+(cur.url||'');
