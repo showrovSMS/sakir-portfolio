@@ -21,23 +21,34 @@ for (const url of urls) {
   if (done.includes(name) && !process.env.FORCE) continue;
   let ok = true;
   for (const [view, { options, max }] of Object.entries(views)) {
-    const page = await browser.newPage({ ...options, reducedMotion: 'reduce' }); // fewer half-finished reveal animations
+    const page = await browser.newPage({ ...options });
     console.log('start', name, view, url);
     // some pages freeze the browser: give each one 2 minutes, then close it and move on
-    const watchdog = setTimeout(() => page.close().catch(() => {}), 120000);
+    const watchdog = setTimeout(() => page.close().catch(() => {}), 180000);
     try {
       const res = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
       if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}`); // do not save error pages
-      await page.waitForTimeout(6000);
+      await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(8000); // preloaders and intro animations
       // scroll to the real bottom (it can grow while lazy content loads) so every section renders
       for (let y = 0; y < max && y < await page.evaluate(() => document.documentElement.scrollHeight); y += 400) {
         await page.mouse.wheel(0, 400);
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(700); // give scroll reveals time to finish
       }
       await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
       await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(1500);
       await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(2000);
+      // show anything a scroll animation left hidden, then finish running transitions
+      await page.evaluate(() => {
+        document.querySelectorAll('[data-w-id], [data-aos], .elementor-invisible, .wow').forEach(el => {
+          if (getComputedStyle(el).opacity === '0' || getComputedStyle(el).visibility === 'hidden') {
+            el.style.setProperty('opacity', '1', 'important'); el.style.setProperty('visibility', 'visible', 'important'); el.style.setProperty('transform', 'none', 'important');
+          }
+        });
+        document.getAnimations().forEach(a => { try { a.finish(); } catch {} });
+      });
       await page.waitForTimeout(1500);
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       const width = options.viewport.width;
