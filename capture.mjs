@@ -5,8 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync
 
 const html = readFileSync('index.html', 'utf8');
 const data = html.slice(html.indexOf('const lk='), html.indexOf('function casesHTML'));
-const { P, CS, cover, file } = new Function(data + 'return {P,CS,cover,file}')();
-const urls = [...new Set([...P.map(cover), ...CS.map(c => c[8])].filter(Boolean))];
+const { P, CS, links, file } = new Function(data + 'return {P,CS,links,file}')();
+const urls = [...new Set([...P.flatMap(links), ...CS.map(c => c[8])].filter(Boolean))];
 
 const views = {
   desktop: { options: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.6 }, max: 4500 },
@@ -23,7 +23,8 @@ for (const url of urls) {
   for (const [view, { options, max }] of Object.entries(views)) {
     const page = await browser.newPage(options);
     try {
-      await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+      const res = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+      if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}`); // do not save error pages
       await page.waitForTimeout(6000);
       for (let y = 0; y < max; y += 500) { await page.mouse.wheel(0, 500); await page.waitForTimeout(250); }
       await page.evaluate(() => window.scrollTo(0, 0));
