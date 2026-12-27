@@ -627,9 +627,9 @@ const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
 const file=u=>{const k=u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase();return OLD[k]||k};
 function casesHTML(){const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const shot=(u,v,c)=>`<img src="shots/${file(u)}-${v}.jpg" loading="lazy" alt="${host(u)} ${v} view"`,frame=(u,extra)=>`<span class="sdk"><span class="sbar" aria-hidden="true"><i></i><i></i><i></i><b>${host(u)}</b></span>${shot(u,'desktop')} width="1440" height="900" onerror="this.closest('${extra}').remove()"></span>`;
-const fig=c=>c[8]?`<figure class="shot rv"><a href="${c[8]}" target="_blank" rel="noopener" aria-label="Open ${c[1]}">${frame(c[8],'figure')}<span class="sph">${shot(c[8],'mobile')} onerror="this.parentNode.remove()"></span></a></figure>`
-:/Lead Calc/.test(c[1])?`<figure class="shot duo rv">${['https://lead-calculator-zeta.vercel.app/','https://velora-rho-gold.vercel.app/'].map(u=>`<a href="${u}" target="_blank" rel="noopener">${frame(u,'a')}</a>`).join('')}</figure>`
-:`<figure class="shot soon rv"><span class="sdk"><span class="sbar" aria-hidden="true"><i></i><i></i><i></i><b>in progress</b></span><span class="csn"><span class="csw" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Coming soon</b><small><u></u>Now building</small></span></span></figure>`;
+const LC=['https://lead-calculator-zeta.vercel.app/','https://velora-rho-gold.vercel.app/'];const fig=c=>c[8]?`<figure class="shot rv"><a href="${c[8]}" target="_blank" rel="noopener" aria-label="Open ${c[1]}">${frame(c[8],'figure')}<span class="sph">${shot(c[8],'mobile')} onerror="this.parentNode.remove()"></span></a></figure>`
+:/Lead Calc/.test(c[1])?`<figure class="shot rv"><a href="${LC[0]}" target="_blank" rel="noopener" aria-label="Open ${c[1]}"><span class="sdk"><span class="sbar" aria-hidden="true"><i></i><i></i><i></i><b>calculator and booking demos</b></span><span class="xf">${LC.map(u=>shot(u,'desktop')+'>').join('')}</span></span><span class="sph"><span class="xf">${LC.map(u=>shot(u,'mobile')+'>').join('')}</span></span></a></figure>`
+:`<figure class="shot rv"><a aria-label="${c[1]}: coming soon"><span class="sdk"><span class="sbar" aria-hidden="true"><i></i><i></i><i></i><b>in progress</b></span><canvas class="soonc" width="640" height="360"></canvas></span><span class="sph"><canvas class="soonc" width="300" height="650"></canvas></span></a></figure>`;
 const btn=(u,t,x='target="_blank" rel="noopener"')=>`<a class="btn sm" href="${u}" ${x}>${t}</a>`,cta=c=>c[8]?btn(c[8],'Live site')+' ':/Lead Calc/.test(c[1])?btn('https://lead-calculator-zeta.vercel.app/','Calculator demo')+' '+btn('https://velora-rho-gold.vercel.app/','Booking demo'):'';const page=c=>c[8]?btn(`case-studies/${slug(c[1])}.html`,'Case study',''):'';
 return `<div class="container"><div class="cs"><h2 class="title s words-splitted" data-amount="2">CASE <span class="text-outline">STUDIES</span></h2><p class="subtitle rv">Selected builds across Webflow, <strong>Astro</strong>, <strong>React</strong>, <strong>Next.js</strong> and AI-assisted tools, with Supabase, Neon, PostgreSQL and Vercel. Builds still in progress show goals instead of results.</p><div class="hs"><div class="ht">${CS.map((c,i)=>`<article class="case"><span class="cno text-outline" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${fig(c)}<p class="n rv">${c[0]}${c[7]?'':' · In progress'}</p><h3 class="words-splitted" data-amount="1">${c[1]}</h3><p class="cd rv">${c[2]}</p><div class="tg sg">${c[3].map(t=>`<i>${t}</i>`).join('')}</div><p class="res rv"><b>${c[7]||'Goal'}</b>${c[6]}</p><div class="cta rv">${cta(c)} ${page(c)}</div></article>`).join('')}</div></div></div></div>`}
 /* ten distinct concept mockups, drawn procedurally (illustrative, not client screenshots) */
@@ -894,13 +894,14 @@ gsap.fromTo(f.rest,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,ease:'power3
 const SLOT=7;let site,t0=0,idx=-1,fl=0,ry=-.28,rx=.14,vis=false,tl=0,last=0;
 const tall=v=>v.d.naturalHeight*595/v.d.naturalWidth;
 /* one Coming Soon scene, drawn the same on both laptop screens and the phone: three tools orbiting a core */
-function soon(g,X,Y,W,H,t){const s=Math.min(W/420,H/373),R=Math.PI*2;g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();g.fillStyle='#120f0b';g.fillRect(X,Y,W,H);g.translate(X+W/2,Y+H/2);g.scale(s,s);
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('#cases canvas.soonc').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)soon(c.getContext('2d'),0,0,c.width,c.height,matchMedia('(prefers-reduced-motion:reduce)').matches?1:performance.now()/1000,0,'Now building')})},40);
+function soon(g,X,Y,W,H,t,dy=0,label='Lead capture, pipeline, follow-up'){const s=Math.min(W/420,H/373),R=Math.PI*2;g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();g.fillStyle='#120f0b';g.fillRect(X,Y,W,H);g.translate(X+W/2,Y+H/2-dy);g.scale(s,s);
 const gl=g.createRadialGradient(0,-55,0,0,-55,230);gl.addColorStop(0,'rgba(196,122,82,.45)');gl.addColorStop(1,'rgba(196,122,82,0)');g.fillStyle=gl;g.fillRect(-230,-285,460,460);
 g.lineWidth=1.5;[42,78].forEach((r,i)=>{g.strokeStyle='rgba(217,184,146,.25)';g.beginPath();g.arc(0,-55,r,0,R);g.stroke();g.strokeStyle='#d9b892';g.beginPath();g.arc(0,-55,r,t*(i?-.7:1.1),t*(i?-.7:1.1)+1.4);g.stroke()});
 g.fillStyle='#d9b892';g.beginPath();g.arc(0,-55,13+Math.sin(t*2.4)*3,0,R);g.fill();
 for(let k=0;k<3;k++){const a=t*.5+k*R/3;g.fillStyle=k?'#f4ece2':'#c47a52';g.beginPath();g.arc(Math.cos(a)*78,-55+Math.sin(a)*78,7,0,R);g.fill()}
 g.textAlign='center';g.fillStyle='#f4ece2';g.font='700 50px Oswald,sans-serif';g.fillText('COMING SOON',0,78);
-g.fillStyle='#b9a993';g.font='600 14px Montserrat,sans-serif';g.fillText('Lead capture, pipeline, follow-up',0,108);
+g.fillStyle='#b9a993';g.font='600 14px Montserrat,sans-serif';g.fillText(label,0,108);
 g.fillStyle='rgba(244,236,226,.15)';g.fillRect(-100,128,200,3);g.fillStyle='#d9b892';g.fillRect(-100+(.5-.5*Math.cos(t*1.4))*140,128,60,3);g.restore()}
 function screens2(t){const c0=mkc[Math.max(0,idx)],list=c0.shots||[],n=list.length;
 if(c0.more)c0.more();
@@ -920,7 +921,7 @@ x.fillStyle='#120f0b';x.fillRect(0,0,595,747);
 if(cur.d){const k=595/cur.d.naturalWidth,full=cur.d.naturalHeight*k,off=Math.max(0,full-747)*q;x.drawImage(cur.d,0,-off,595,full)}else x.drawImage(c0,0,0,595,372);
 /* short screenshot (no full page captured yet): the lower display shows a soft reflection instead of a blank */
 if(!cur.d||cur.d.naturalHeight*595/cur.d.naturalWidth<500){x.save();x.globalAlpha=.22;x.translate(0,746);x.scale(1,-1);x.drawImage(cur.d||c0,0,0,595,373);x.restore()}
-if(idx===4&&!cur.d){soon(x,0,0,595,373,t);soon(x,0,373,595,374,t)}
+if(idx===4&&!cur.d){soon(x,0,0,595,747,t,40)}
 px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(c0,295,44,210,456,0,0,300,650);if(idx===4&&!cur.d)soon(px,0,0,300,650,t);px.restore();
 if(tr.p!==1)scr.forEach(s=>{const W=s.c.width,H=s.c.height,n=s.nw.getContext('2d'),g=s.c.getContext('2d');n.clearRect(0,0,W,H);n.drawImage(s.c,0,0);g.save();g.clearRect(0,0,W,H);TFX[fxi][2](g,s.old,s.nw,W,H,tr.p);g.restore()})}
 function render(t){const W=cv.width,H=cv.height,sm=innerWidth<991,pad=(sm?34:90)*dpr,sc=Math.min(W/1860,(H-pad)/1280)*(innerWidth>=1600?.72:innerWidth>=1280?.76:1),ox=(W-1860*sc)/2,oy=(H-pad-1280*sc)/2+(RM?0:Math.sin(t*1.2)*7*sc);
@@ -1054,20 +1055,23 @@ const V=[
 <div class="flow g3">${[['7+','years building'],['17','site links shown'],['3','Webflow certificates']].map(a=>`<div class="bx" data-r><b class="big">${a[0]}</b><small>${a[1]}</small></div>`).join('')}</div>`],
 ['Interactive preview and code','try it',
 `<div class="top">${['Desktop','Tablet','Mobile'].map((t,i)=>`<button type="button" data-w="${[100,72,48][i]}" class="${i?'':'on'}">${t}</button>`).join('')}<small>Responsive</small></div>
-<div class="mid"><div class="stage"><div class="bx site"><div class="nv" data-k="0" data-r><b>Growmodo</b><span>Work  Contact</span></div><div class="hr" data-k="1" data-r><b class="big">+21%</b><small>page views in 2 months</small></div><div class="gd" data-k="2" data-r><i>MedVirtual</i><i>RL Siteworx</i><i>Store Republic</i></div></div></div>
+<div class="mid"><div class="stage"><div class="bx site"><div class="nv" data-k="0" data-r><b>Growmodo</b><span>Work  Contact</span></div><div class="hr" data-k="1" data-r><b class="big hl">Your headline</b><small>edit it below</small></div><div class="gd" data-k="2" data-r><i>MedVirtual</i><i>RL Siteworx</i><i>Store Republic</i></div></div></div>
 <div class="tree">${['Header','Hero','ProjectGrid'].map((t,i)=>`<button type="button" data-c="${i}" data-r>&lt;${t} /&gt;</button>`).join('')}</div></div>
+<input class="hin" maxlength="28" aria-label="Edit the preview headline" placeholder="Type a headline…" data-r>
 <div class="bx code" data-r></div>`],
 ['AI assistant and lead workflow','example flow',
 `<div class="bx"><b>Assistant</b><p class="me" data-r>How much is a website?</p><p data-r>It depends on pages and features. What are you building?</p><p class="me" data-r>An online store.</p><p data-r>Great. Shall I book a short call?</p></div>
 <div><b>Lead pipeline</b> <small>5 live demos</small><br><br>${[['New lead','Captured from chat'],['Qualified','Budget and scope noted'],['Booked','Call added to calendar'],['Follow-up','Summary sent']].map(a=>`<div class="step" data-r>${a[0]}<small>${a[1]}</small></div>`).join('')}</div>`],
 ['Performance and SEO audit','this site',
-`<div class="low"><div class="bx"><b>SEO on this portfolio</b>${row('Meta description','Added')}${row('Canonical URL','Added')}${row('Social share image','Added')}${row('Sitemap and robots.txt','Added')}</div></div>`]];
+`<div class="low"><div class="bx"><b>Speed, measured now</b>${['First paint','DOM ready','Full load','Files requested','Page elements','Frame rate','Screen'].map(k=>row(k,'…')).join('')}</div><div class="bx"><b>SEO, read from this page</b>${['Title length','Description length','Canonical URL','Share image','Structured data','Images with alt','Main headings'].map(k=>row(k,'…')).join('')}</div></div>
+<div class="bx fps"><small>Live frame rate</small><div>${'<i></i>'.repeat(40)}</div></div>`]];
 document.querySelectorAll('#craft .xdemo').forEach(d=>{const i=+(d.className.match(/\bd(\d)/)||[])[1],v=V[i];if(!v)return;
 d.innerHTML=`<div class="xbar"><i></i><i></i><i></i><b>${v[0]}</b><em>${v[1]}</em></div><div class="xv v${i}">${v[2]}</div>`;
 let tl,was=false,touched=0;
 const all=s=>d.querySelectorAll(s),size=b=>{all('[data-w]').forEach(e=>e.classList.toggle('on',e===b));d.querySelector('.site').style.width=b.dataset.w+'%'},
-pick=k=>{all('[data-c],[data-k]').forEach(e=>e.classList.toggle(e.dataset.c?'on':'hit',(e.dataset.c||e.dataset.k)==k));d.querySelector('.code').textContent=['<header>\n  <Logo /> <NavLinks />\n</header>','<Hero\n  stat="+21%" label="page views" />','{projects.map(p =>\n  <Card key={p.id} {...p} />)}'][k]};
-if(i===1){d.removeAttribute('aria-hidden');pick(1);all('[data-w]').forEach(b=>b.onclick=()=>{touched=Date.now();size(b)});all('[data-c]').forEach(b=>b.onclick=b.onmouseenter=()=>{touched=Date.now();pick(b.dataset.c)})}
+pick=k=>{all('[data-c],[data-k]').forEach(e=>e.classList.toggle(e.dataset.c?'on':'hit',(e.dataset.c||e.dataset.k)==k));typeCode=['<header>\n  <Logo /> <NavLinks />\n</header>',"<Hero\n  title=\"Your headline\" />",'{projects.map(p =>\n  <Card key={p.id} {...p} />)}'][k];if(k===1)typeCode=typeCode.replace('Your headline',d.querySelector('.hl').textContent);type(typeCode)};
+let typeCode,typer;const type=txt=>{clearInterval(typer);const el=d.querySelector('.code');let n=0;typer=setInterval(()=>{el.textContent=txt.slice(0,n+=2)+'▍';if(n>=txt.length){clearInterval(typer);el.textContent=txt}},30)};
+if(i===1){d.removeAttribute('aria-hidden');const inp=d.querySelector('.hin');inp.oninput=()=>{touched=Date.now();const v=inp.value||'Your headline';d.querySelector('.hl').textContent=v;clearInterval(typer);d.querySelector('.code').textContent=`<Hero\n  title="${v}" />`};all('[data-k]').forEach(e=>e.onclick=()=>{touched=Date.now();pick(+e.dataset.k)});pick(1);all('[data-w]').forEach(b=>b.onclick=()=>{touched=Date.now();size(b)});all('[data-c]').forEach(b=>b.onclick=b.onmouseenter=()=>{touched=Date.now();pick(b.dataset.c)})}
 let loop;
 const reset=()=>{if(tl)tl.kill();if(loop)loop.kill();gsap.set(all('.xv>*,[data-r],[data-bar],.cards i,.gd i,.big'),{clearProps:'opacity,visibility,transform'});all('.lit').forEach(e=>e.classList.remove('lit'));all('[data-n]').forEach(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d))};
 const light=(t,q,at,gap)=>all(q).forEach((e,k,l)=>t.call(()=>l.forEach(x=>x.classList.toggle('lit',x===e)),null,at+k*gap));
@@ -1138,4 +1142,21 @@ rows.forEach(r=>mo.observe(r,{attributes:true,attributeFilter:['class']}))});
 <script>
 (()=>{const h=document.getElementById('home');if(!h)return;h.addEventListener('pointermove',e=>{const t=h.querySelector('#main-title .text-outline');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')})})();
 </script>
+<script>
+(()=>{let n=0,last=performance.now(),fps=0;(function f(t){n++;if(t-last>=500){fps=Math.round(n*1000/(t-last));n=0;last=t}requestAnimationFrame(f)})(last);
+const q=a=>document.querySelector(a),ms=v=>v>0?(v/1000).toFixed(2)+' s':'n/a';
+setInterval(()=>{const v=q('#craft .xv.v3');if(!v||!v.offsetParent)return;const nav=performance.getEntriesByType('navigation')[0]||{},fp=performance.getEntriesByName('first-contentful-paint')[0],im=[...document.images];
+const data=[ms(fp&&fp.startTime),ms(nav.domContentLoadedEventEnd),ms(nav.loadEventEnd),performance.getEntriesByType('resource').length,document.getElementsByTagName('*').length,fps+' fps',innerWidth+' × '+innerHeight,
+document.title.length+' chars',(q('meta[name=description]')?.content.length||0)+' chars',q('link[rel=canonical]')?'Present':'Missing',q('meta[property="og:image"]')?'Present':'Missing',q('script[type="application/ld+json"]')?'Present':'Missing',im.filter(i=>i.hasAttribute('alt')).length+' / '+im.length,document.querySelectorAll('h1').length];
+v.querySelectorAll('.row').forEach((r,i)=>{const e=r.lastElementChild;e.textContent=data[i]});
+const bars=v.querySelector('.fps div');bars.append(bars.firstElementChild);bars.lastElementChild.style.height=Math.max(8,Math.min(100,fps/60*100))+'%'},500)})();
+</script>
+<style>
+.xv.v1 .code{flex:1;height:auto;min-height:84px}.v1 .mid{flex:none!important}.v1 [data-k]{cursor:pointer}
+.v1 .hin{font:12px var(--fm);color:var(--text);background:rgba(244,236,226,.05);border:1px solid rgba(217,184,146,.4);border-radius:8px;padding:8px 10px}
+.xv.v3{display:flex;flex-direction:column}.v3 .low{flex:1;min-height:0}.v3 .low .bx{display:flex;flex-direction:column}.v3 .low .row{flex:1;padding:2px 0}
+.v3 .fps div{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:4px}.v3 .fps i{flex:1;height:8%;background:#d9b892;border-radius:2px}
+.xf{display:grid}.xf>*{grid-area:1/1}.xf>:nth-child(2){animation:xf 9s infinite}@keyframes xf{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.sdk canvas{display:block;width:100%;aspect-ratio:16/9}.sph canvas{display:block;width:100%;aspect-ratio:390/844;border-radius:14px}
+</style>
 </body></html>
