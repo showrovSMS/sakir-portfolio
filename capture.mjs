@@ -8,6 +8,8 @@ const data = html.slice(html.indexOf('const lk='), html.indexOf('function casesH
 const { P, CS, links, file } = new Function(data + 'return {P,CS,links,file}')();
 const urls = [...new Set([...P.flatMap(links), ...CS.map(c => c[8])].filter(Boolean))];
 
+const SCROLL_STORY = /tidefold|nova/i; // add more sites here
+
 const views = {
   desktop: { options: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.6 }, max: 10000 },
   mobile: { options: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, max: 8000 },
@@ -24,6 +26,28 @@ async function shoot(page, path, max) {
   await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(2000);
+  // Scroll-driven sites (pinned or sideways sections): keep fixed elements and join whole screens
+  // taken at even steps of the scroll.
+  if (SCROLL_STORY.test(page.url())) {
+    const end = (await tall()) - vh, n = Math.min(10, Math.max(2, Math.ceil(end / vh) + 1));
+    const frames = [];
+    for (let i = 0; i < n; i++) {
+      const to = Math.round(end * i / (n - 1));
+      for (let y = await page.evaluate(() => scrollY); y < to; y += 200) { await page.mouse.wheel(0, Math.min(200, to - y)); await page.waitForTimeout(80); }
+      await page.waitForTimeout(2500);
+      frames.push((await page.screenshot({ type: 'jpeg', quality: 90 })).toString('base64'));
+    }
+    const sheet = await page.context().browser().newPage();
+    const out = await sheet.evaluate(async frames => {
+      const ims = await Promise.all(frames.map(async d => { const i = new Image(); i.src = 'data:image/jpeg;base64,' + d; await i.decode(); return i; }));
+      const c = Object.assign(document.createElement('canvas'), { width: ims[0].width, height: ims[0].height * ims.length });
+      ims.forEach((im, k) => c.getContext('2d').drawImage(im, 0, k * im.height));
+      return c.toDataURL('image/jpeg', 0.75).split(',')[1];
+    }, frames);
+    await sheet.close();
+    writeFileSync(path, Buffer.from(out, 'base64'));
+    return;
+  }
   const slices = [];
   let covered = 0;
   while (covered < Math.min(await tall(), max)) {
