@@ -89,6 +89,7 @@ for (const url of urls) {
     await page.close().catch(() => {});
   }
   if (ok && !done.includes(name)) done.push(name);
+  writeFileSync('shots/done.json', JSON.stringify(done, null, 2)); // keep progress if the job is stopped
 }
 await Promise.race([browser.close(), new Promise(r => setTimeout(r, 10000))]);
 if (process.env.FORCE) { // remove screenshots of links that no longer exist
