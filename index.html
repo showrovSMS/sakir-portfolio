@@ -636,7 +636,10 @@ return `<div class="container"><div class="cs"><h2 class="title s words-splitted
 /* replaces a mockup with real desktop + mobile screenshots once they load; keeps the mockup if a file is missing */
 function pane(x,img,fx,fy,fw,fh,p){x.fillStyle='#0c0a07';x.fillRect(fx-3,fy-3,fw+6,fh+6);if(!img.naturalWidth)return;const k=fw/img.naturalWidth,sh=Math.min(img.naturalHeight,fh/k);x.drawImage(img,0,(img.naturalHeight-sh)*p,img.naturalWidth,sh,fx,fy,fw,sh*k)}
 function screens(x,c,p){const W=x.canvas.width,H=x.canvas.height,u=W/640;x.fillStyle='#120f0b';x.fillRect(0,0,W,H);pane(x,c.d,0,0,W,H,p);pane(x,c.m,496*u,104*u,128*u,278*u,p);x.font=`600 ${14*u}px Montserrat,sans-serif`;x.fillStyle='rgba(12,10,7,.82)';x.fillRect(0,0,x.measureText(c.host).width+28*u,28*u);x.fillStyle='#f4ece2';x.fillText(c.host,14*u,19*u)}
-function addShot(c,i){const urls=links(P[i]);if(!urls.length||location.protocol==='file:')return;const all=[];
+function addShot(c,i){
+/* no public Shopify store to capture, so this project shows a designed concept page */
+if(P[i][0]==='Custom Shopify Store'){const d=new Image(),m=new Image(),done=()=>{if(!d.naturalWidth||!m.naturalWidth)return;c.shots=[{d,m,host:'concept preview'}];c.d=d;c.m=m;c.host='concept preview';screens(c.getContext('2d'),c,0)};d.onload=m.onload=done;d.src='assets/shopify-desktop.jpg';m.src='assets/shopify-mobile.jpg';return}
+const urls=links(P[i]);if(!urls.length||location.protocol==='file:')return;const all=[];
 /* all = one slot per link; a slot is filled when its desktop screenshot loads, missing ones stay empty */
 const load=k=>{const url=urls[k],d=new Image(),m=new Image(),f='shots/'+file(url),done=()=>{if(!d.naturalWidth)return;all[k]={d,m,url,host:host(url)};c.shots=all.filter(Boolean);
 if(k===0){c.d=d;c.m=m;c.host=host(url);screens(c.getContext('2d'),c,0);c.dataset.real='1';c.setAttribute('aria-label','Live site screenshot: '+c.host)}};
@@ -890,6 +893,15 @@ gsap.fromTo(f.hc,{yPercent:115,rotate:8,autoAlpha:0},{yPercent:0,rotate:0,autoAl
 gsap.fromTo(f.rest,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,ease:'power3.out',stagger:.08,delay:.28,clearProps:'transform'})};
 const SLOT=7;let site,t0=0,idx=-1,fl=0,ry=-.28,rx=.14,vis=false,tl=0,last=0;
 const tall=v=>v.d.naturalHeight*595/v.d.naturalWidth;
+/* one Coming Soon scene, drawn the same on both laptop screens and the phone: three tools orbiting a core */
+function soon(g,X,Y,W,H,t){const s=Math.min(W/420,H/373),R=Math.PI*2;g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();g.fillStyle='#120f0b';g.fillRect(X,Y,W,H);g.translate(X+W/2,Y+H/2);g.scale(s,s);
+const gl=g.createRadialGradient(0,-55,0,0,-55,230);gl.addColorStop(0,'rgba(196,122,82,.45)');gl.addColorStop(1,'rgba(196,122,82,0)');g.fillStyle=gl;g.fillRect(-230,-285,460,460);
+g.lineWidth=1.5;[42,78].forEach((r,i)=>{g.strokeStyle='rgba(217,184,146,.25)';g.beginPath();g.arc(0,-55,r,0,R);g.stroke();g.strokeStyle='#d9b892';g.beginPath();g.arc(0,-55,r,t*(i?-.7:1.1),t*(i?-.7:1.1)+1.4);g.stroke()});
+g.fillStyle='#d9b892';g.beginPath();g.arc(0,-55,13+Math.sin(t*2.4)*3,0,R);g.fill();
+for(let k=0;k<3;k++){const a=t*.5+k*R/3;g.fillStyle=k?'#f4ece2':'#c47a52';g.beginPath();g.arc(Math.cos(a)*78,-55+Math.sin(a)*78,7,0,R);g.fill()}
+g.textAlign='center';g.fillStyle='#f4ece2';g.font='700 50px Oswald,sans-serif';g.fillText('COMING SOON',0,78);
+g.fillStyle='#b9a993';g.font='600 14px Montserrat,sans-serif';g.fillText('Lead capture, pipeline, follow-up',0,108);
+g.fillStyle='rgba(244,236,226,.15)';g.fillRect(-100,128,200,3);g.fillStyle='#d9b892';g.fillRect(-100+(.5-.5*Math.cos(t*1.4))*140,128,60,3);g.restore()}
 function screens2(t){const c0=mkc[Math.max(0,idx)],list=c0.shots||[],n=list.length;
 if(c0.more)c0.more();
 let cur=c0,q;
@@ -908,12 +920,8 @@ x.fillStyle='#120f0b';x.fillRect(0,0,595,747);
 if(cur.d){const k=595/cur.d.naturalWidth,full=cur.d.naturalHeight*k,off=Math.max(0,full-747)*q;x.drawImage(cur.d,0,-off,595,full)}else x.drawImage(c0,0,0,595,372);
 /* short screenshot (no full page captured yet): the lower display shows a soft reflection instead of a blank */
 if(!cur.d||cur.d.naturalHeight*595/cur.d.naturalWidth<500){x.save();x.globalAlpha=.22;x.translate(0,746);x.scale(1,-1);x.drawImage(cur.d||c0,0,0,595,373);x.restore()}
-if(idx===4&&!cur.d){x.fillStyle='rgba(18,15,11,.9)';x.fillRect(0,0,595,373);
-const gx=297+Math.sin(t*.6)*170,gl=x.createRadialGradient(gx,180,0,gx,180,260);gl.addColorStop(0,'rgba(217,184,146,.32)');gl.addColorStop(1,'rgba(217,184,146,0)');x.fillStyle=gl;x.fillRect(0,0,595,373);
-x.textAlign='center';x.fillStyle='#f4ece2';x.font='700 64px Oswald,sans-serif';x.fillText('COMING SOON',297,192);
-x.fillStyle='#d9b892';x.font='600 18px Montserrat,sans-serif';x.fillText('NOW BUILDING',297,232);
-x.fillStyle='rgba(244,236,226,.16)';x.fillRect(177,258,240,4);x.fillStyle='#d9b892';x.fillRect(177+(.5-.5*Math.cos(t*1.4))*170,258,70,4);x.textAlign='left'}
-px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(c0,295,44,210,456,0,0,300,650);px.restore();
+if(idx===4&&!cur.d){soon(x,0,0,595,373,t);soon(x,0,373,595,374,t)}
+px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(c0,295,44,210,456,0,0,300,650);if(idx===4&&!cur.d)soon(px,0,0,300,650,t);px.restore();
 if(tr.p!==1)scr.forEach(s=>{const W=s.c.width,H=s.c.height,n=s.nw.getContext('2d'),g=s.c.getContext('2d');n.clearRect(0,0,W,H);n.drawImage(s.c,0,0);g.save();g.clearRect(0,0,W,H);TFX[fxi][2](g,s.old,s.nw,W,H,tr.p);g.restore()})}
 function render(t){const W=cv.width,H=cv.height,sm=innerWidth<991,pad=(sm?34:90)*dpr,sc=Math.min(W/1860,(H-pad)/1280)*(innerWidth>=1600?.72:innerWidth>=1280?.76:1),ox=(W-1860*sc)/2,oy=(H-pad-1280*sc)/2+(RM?0:Math.sin(t*1.2)*7*sc);
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(sc,0,0,sc,ox+(RM?0:mx*14*dpr),oy+(RM?0:my*9*dpr));box={sc,ox,oy};
