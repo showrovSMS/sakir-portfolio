@@ -276,9 +276,6 @@ section{position:relative}
 #cases .case{margin-top:5rem}
 @media(min-width:1024px){.case>.shot{position:static;margin:0}#cases .case{margin-top:8rem}.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8rem}}
 #services .tools{margin:6rem 0}@media(min-width:1024px){#services .tools{margin:9rem 0}}
-.shot.play img{animation:pan 48s ease-in-out 1.5s infinite alternate}
-@keyframes pan{0%,8%{object-position:50% 0}92%,100%{object-position:50% 60%}}
-@media(prefers-reduced-motion:reduce){.shot.play img{animation:none}}
 @media(min-width:1024px){#cases .case{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);column-gap:6rem}#cases .more{gap:5rem}}
 @media(max-width:990px){#work .stl{height:40vh;height:40svh}#work .wp{min-height:calc(100vh - 40vh - 64px);min-height:calc(100svh - 40svh - 64px)}}
 .ci a{min-width:0;overflow-wrap:anywhere}
@@ -828,7 +825,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 (function(){let t;const again=()=>{clearTimeout(t);t=setTimeout(()=>ScrollTrigger.refresh(),200)},ro=new ResizeObserver(again);
 for(let el=$('#cases').previousElementSibling;el;el=el.previousElementSibling)ro.observe(el,{box:'border-box'});
 addEventListener('load',again);addEventListener('pageshow',again);document.fonts.ready.then(again);setTimeout(again,3500)})();
-const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.4)e.target.classList.add('play');else if(!e.isIntersecting)e.target.classList.remove('play')}),{threshold:[0,.4]});$$('#cases .shot').forEach(f=>po.observe(f));
+/* case study screenshots scroll at the same pace as Selected Work: hold, scroll down, hold, scroll back */
+function pan(img){if(img.anim){img.anim.play();return}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+if(!img.complete||!img.naturalWidth){img.addEventListener('load',()=>{if(img.closest('.shot.play'))pan(img)},{once:true});return}
+const w=img.clientWidth,extra=w*img.naturalHeight/img.naturalWidth-img.clientHeight;if(!w||extra<2)return;
+const far=Math.min(extra,w*1100/595),move=Math.max(2.8,far/(w*105/595)),total=move+3.2,top='50% 0',end=`50% ${far/extra*100}%`;
+img.anim=img.animate([{objectPosition:top,offset:0},{objectPosition:top,offset:1.6/total,easing:'ease-in-out'},{objectPosition:end,offset:1-1.6/total},{objectPosition:end,offset:1}],{duration:total*1000,iterations:Infinity,direction:'alternate'})}
+const po=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.intersectionRatio>=.4){f.classList.add('play');f.querySelectorAll('img').forEach(pan)}else if(!e.isIntersecting){f.classList.remove('play');f.querySelectorAll('img').forEach(i=>{if(i.anim){i.anim.cancel();i.anim=null}})}}),{threshold:[0,.4]});$$('#cases .shot').forEach(f=>po.observe(f));
 const title=$('#main-title'),desc=$('#main-description'),tCh=[],dCh=[];
 /* sequencing: a group's title starts first, its text follows ~.4s later; items entering together cascade by .12s */
 const gd=el=>{if(RM)return 0;const g=el.closest('.job,.case,.cols>div,section')||document.body,l=g.querySelector('.words-splitted'),n=gsap.ticker.time;let d=0;
