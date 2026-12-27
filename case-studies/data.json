@@ -1,0 +1,47 @@
+{
+  "growmodo-landing-pages": {
+    "about": "This example is RL Siteworx, a site utility and earthwork contractor. The site presents its services, clients and working process.",
+    "features": [
+      "Hero section with a clear get started action",
+      "Service cards for site utilities, public works infrastructure and earthwork",
+      "Client logos and testimonials",
+      "A numbered step-by-step process section"
+    ]
+  },
+  "medvirtual-platform": {
+    "about": "medvirtual.ai is the website of MedVirtual, a company that connects independent healthcare practices in the US with HIPAA-trained virtual medical assistants.",
+    "features": [
+      "Role-based staffing cards, such as medical admin, nursing and patient care coordination",
+      "Profiles of virtual medical assistants",
+      "A cost savings calculator comparing in-house staff with a virtual assistant",
+      "A consultation booking call to action, client logos and announcements"
+    ]
+  },
+  "nova-ai-website-chatbot": {
+    "about": "A demo of a website chatbot that answers visitor questions from a business's own information. Nova Digital Studio is a fictional brand.",
+    "features": [
+      "Answers about prices, timelines and services",
+      "A fallback reply when information is missing",
+      "File uploads, voice and multilingual replies",
+      "Installation with a single script tag"
+    ]
+  },
+  "store-republic-performance": {
+    "about": "Store Republic is a software company offering domain and hosting, website development and app development services.",
+    "features": [
+      "Domain search in the hero",
+      "Service cards for hosting, website and app development",
+      "About sections with illustrations",
+      "Customer testimonials, key figures and a newsletter signup"
+    ]
+  },
+  "tidefold-workspace-template": {
+    "about": "A landing page template for a fictional SaaS workspace product. All figures and testimonials are sample content.",
+    "features": [
+      "Three.js scroll story",
+      "Sound toggle",
+      "Monthly and yearly pricing switch",
+      "FAQ accordion"
+    ]
+  }
+}

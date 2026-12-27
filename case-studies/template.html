@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{summary}}"><link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{summary}}"><meta property="og:url" content="{{url}}"><meta property="og:image" content="https://sakir-portfolio-sable.vercel.app/og-image.png">
+<link rel="icon" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="nav"><div class="w">
+  <a class="logo" href="../">SAKIR</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav><a href="../#about">About</a><a href="../#work">Work</a><a href="../#cases">Case studies</a><a href="../#craft">Expertise</a><a class="btn p" href="../#contact">Let’s talk</a></nav>
+</div><div class="progress"></div></header>
+<main>
+<div class="w hero">
+  <div><p class="crumb"><a href="../#cases">Case studies</a> / {{sector}}</p><h1>{{heading}}</h1><p class="lead">{{summary}}</p><div class="tags">{{tags}}</div>
+  <a class="btn p" href="{{live}}" target="_blank" rel="noopener">Visit live site ↗</a><a class="btn" href="#explore">Explore the screens</a></div>
+  <div class="device rv"><div class="frame"><div class="top"><i></i><i></i><i></i><span>{{host}}</span></div><img src="{{desktop}}" alt="{{name}} on desktop"></div><img class="phone" src="{{mobile}}" alt="{{name}} on mobile" onerror="this.remove()"></div>
+</div>
+<div class="w stats"><div class="rv"><small>Sector</small><b>{{sector}}</b></div><div class="rv"><small>Platform</small><b>{{platform}}</b></div><div class="rv"><small>Focus</small><b>{{focus}}</b></div></div>
+<section class="w split"><h2>The project</h2><p class="big rv">{{about}}</p></section>
+<section class="w"><h2>From challenge to result</h2><ol class="steps"><li class="rv"><small>Challenge</small><p>{{challenge}}</p></li><li class="rv"><small>Approach</small><p>{{approach}}</p></li><li class="rv hi"><small>{{resultLabel}}</small><p>{{result}}</p></li></ol></section>
+<section class="w"><h2>What the site includes</h2><ul class="feats">{{features}}</ul></section>
+<section class="w" id="explore"><div class="row"><h2>Explore the site</h2><div class="switch" role="group" aria-label="Screen size"><button type="button" class="on" data-v="desk">Desktop</button><button type="button" data-v="mob">Mobile</button></div></div>
+  <div class="viewer desk rv"><div class="top"><i></i><i></i><i></i><span>{{host}}</span></div><div class="scroll" tabindex="0" aria-label="Scrollable screenshot"><img src="{{desktop}}" data-desk="{{desktop}}" data-mob="{{mobile}}" alt="{{name}} full page" loading="lazy"></div></div>
+  <p class="hint">Scroll inside the frame to see the whole page.</p></section>
+<section class="w"><h2>More projects</h2><div class="more">{{more}}</div></section>
+<div class="w cta rv"><h2>Have a project in mind?</h2><p>Webflow, WordPress, Shopify, React and Next.js, available remotely.</p><a class="btn p" href="../#contact">Start a project</a><a class="btn" href="mailto:shakirshowrov26692@gmail.com">Email me</a></div>
+</main>
+<footer><div class="w"><div><a class="logo" href="../">SAKIR</a><p>Web developer building websites and AI-assisted tools.</p></div>
+  <div><a href="../#work">Work</a><a href="../#cases">Case studies</a><a href="../#contact">Contact</a></div>
+  <div><a href="https://www.linkedin.com/in/sakir-md-showrov-133497159/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/showrovSMS" target="_blank" rel="noopener">GitHub</a><a href="https://drive.google.com/uc?export=download&id=1fCL3Hm5jAIVXJKVIndh6uJyHL03qXcPg">Download CV</a></div></div>
+  <p class="w copy">© 2026 Sakir Md Showrov</p></footer>
+<script src="case.js"></script>
+</body>
+</html>

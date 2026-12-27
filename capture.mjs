@@ -13,6 +13,55 @@ const views = {
   mobile: { options: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, max: 8000 },
 };
 
+// Scroll-triggered sections stay empty in a normal full-page screenshot. So: photograph one screen
+// at a time, after its animations have run, and join the pieces into one tall image.
+async function shoot(page, path, max) {
+  const { width, height: vh } = page.viewportSize();
+  const tall = () => page.evaluate(() => document.documentElement.scrollHeight);
+  // first pass: visit everything once so lazy content loads
+  for (let y = 0; y < Math.min(await tall(), max); y += vh / 2) { await page.mouse.wheel(0, vh / 2); await page.waitForTimeout(400); }
+  await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(2000);
+  const slices = [];
+  let covered = 0;
+  while (covered < Math.min(await tall(), max)) {
+    const y = await page.evaluate(to => { scrollTo({ top: to, behavior: 'instant' }); return scrollY; }, covered);
+    await page.mouse.wheel(0, 1); // wakes scroll listeners
+    await page.waitForTimeout(1800);
+    await page.evaluate(first => {
+      // anything still hidden inside the screen is shown
+      document.querySelectorAll('[data-w-id], [data-aos], .elementor-invisible, .wow, [style*="opacity: 0"]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight || el.closest('nav, [aria-hidden="true"], [role="dialog"]')) return;
+        el.style.setProperty('opacity', '1', 'important'); el.style.setProperty('visibility', 'visible', 'important'); el.style.setProperty('transform', 'none', 'important');
+      });
+      // headers, chat bubbles and cookie bars should appear once, not on every slice
+      if (!first) document.querySelectorAll('body *').forEach(el => { const p = getComputedStyle(el).position; if (p === 'fixed' || p === 'sticky') el.style.setProperty('visibility', 'hidden', 'important'); });
+    }, slices.length === 0);
+    await page.waitForTimeout(600);
+    const top = covered - y; // the last screen overlaps the one before it
+    if (top >= vh) break;
+    slices.push({ data: (await page.screenshot({ type: 'jpeg', quality: 90 })).toString('base64'), at: covered, top });
+    covered = y + vh;
+  }
+  const scale = await page.evaluate(() => devicePixelRatio);
+  const sheet = await page.context().browser().newPage();
+  const out = await sheet.evaluate(async ({ slices, width, scale, total }) => {
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(width * scale), height: Math.round(total * scale) });
+    const g = c.getContext('2d');
+    for (const s of slices) {
+      const im = new Image(); im.src = 'data:image/jpeg;base64,' + s.data; await im.decode();
+      const sy = Math.round(s.top * scale), h = Math.min(im.height - sy, c.height - Math.round(s.at * scale));
+      g.drawImage(im, 0, sy, c.width, h, 0, Math.round(s.at * scale), c.width, h);
+    }
+    return c.toDataURL('image/jpeg', 0.75).split(',')[1];
+  }, { slices, width, scale, total: Math.min(covered, max) });
+  await sheet.close();
+  writeFileSync(path, Buffer.from(out, 'base64'));
+}
+
 mkdirSync('shots', { recursive: true });
 const done = existsSync('shots/done.json') ? JSON.parse(readFileSync('shots/done.json', 'utf8')) : [];
 const browser = await chromium.launch();
@@ -30,29 +79,7 @@ for (const url of urls) {
       if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}`); // do not save error pages
       await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(8000); // preloaders and intro animations
-      // scroll to the real bottom (it can grow while lazy content loads) so every section renders
-      for (let y = 0; y < max && y < await page.evaluate(() => document.documentElement.scrollHeight); y += 400) {
-        await page.mouse.wheel(0, 400);
-        await page.waitForTimeout(700); // give scroll reveals time to finish
-      }
-      await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
-      await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
-      await page.waitForTimeout(1500);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(2000);
-      // show anything a scroll animation left hidden, then finish running transitions
-      await page.evaluate(() => {
-        document.querySelectorAll('[data-w-id], [data-aos], .elementor-invisible, .wow').forEach(el => {
-          if (getComputedStyle(el).opacity === '0' || getComputedStyle(el).visibility === 'hidden') {
-            el.style.setProperty('opacity', '1', 'important'); el.style.setProperty('visibility', 'visible', 'important'); el.style.setProperty('transform', 'none', 'important');
-          }
-        });
-        document.getAnimations().forEach(a => { try { a.finish(); } catch {} });
-      });
-      await page.waitForTimeout(1500);
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
-      const width = options.viewport.width;
-      await page.screenshot({ path: `shots/${name}-${view}.jpg`, type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(height, max) } });
+      await shoot(page, `shots/${name}-${view}.jpg`, max);
       console.log('saved', name, view);
     } catch (e) {
       ok = false;
