@@ -484,10 +484,10 @@ section h2,section h3,section p,section li{text-shadow:0 1px 14px rgba(18,15,11,
 #craft .xtabs button:hover,#craft .xtabs button.on{color:var(--text)}
 #craft .xtabs em{display:block;position:absolute;left:0;top:0;height:2px;width:100%;background:#d9b892;transform:scaleX(0);transform-origin:left}
 #craft .xtabs button.on em{transform:scaleX(1)}
-#craft .xo.auto .xtabs button.on em{animation:xline 9s linear forwards}
+#craft .xo.auto .xtabs button.on em{animation:xline 11s linear forwards}
 #craft .xo.auto:hover em{animation-play-state:paused}
 #craft .xstage{display:grid}
-#craft .xstage .xp{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:4rem;align-content:start;margin:0;padding:0;border:0;background:none;visibility:hidden}
+#craft .xstage .xp{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:4rem;margin:0;padding:0;border:0;background:none;visibility:hidden}
 #craft .xstage .xp.on{visibility:visible}
 #craft .xh{display:block;grid-column:1;text-align:left;margin:0 0 1.5rem}
 #craft .xh h3{font:600 clamp(36px,4.2vw,64px)/1.05 var(--fo)}
@@ -497,6 +497,8 @@ section h2,section h3,section p,section li{text-shadow:0 1px 14px rgba(18,15,11,
 #craft .xp .r1 li span{color:var(--text);font:600 1.5rem var(--fo)}
 #craft .xp li span::before{content:"✓";margin-right:.45rem;color:#d9b892;font-size:.85em}
 #craft .xp li span::after{display:none}
+#craft .xstage .xp>.xh{grid-row:2}#craft .xstage .xp>ul.r1{grid-row:3}#craft .xstage .xp>ul.r2{grid-row:4}
+#craft .xstage .xp>.xdemo{grid-row:1/-1;align-self:center}
 #craft .xp.on li{animation:xin .5s calc(var(--i)*.28s + .2s) both}
 #craft .xp.on .r2 li{animation-delay:calc(var(--i)*.28s + 1.1s)}
 #craft .xdemo{display:block;grid-column:2;grid-row:1/span 3;align-self:start;min-height:380px;border:1px solid rgba(244,236,226,.18);border-radius:14px;overflow:hidden;background:#17130e;box-shadow:0 34px 70px -34px #000}
@@ -1063,18 +1065,19 @@ if(i===1){d.removeAttribute('aria-hidden');pick(1);all('[data-w]').forEach(b=>b.
 let loop;
 const reset=()=>{if(tl)tl.kill();if(loop)loop.kill();gsap.set(all('.xv>*,[data-r],[data-bar],.cards i,.gd i,.big'),{clearProps:'opacity,visibility,transform'});all('.lit').forEach(e=>e.classList.remove('lit'));all('[data-n]').forEach(e=>e.textContent=(+e.dataset.n).toFixed(+e.dataset.d))};
 const light=(t,q,at,gap)=>all(q).forEach((e,k,l)=>t.call(()=>l.forEach(x=>x.classList.toggle('lit',x===e)),null,at+k*gap));
-const draw=(t,at)=>{all('[data-draw]').forEach(e=>t.fromTo(e,{strokeDashoffset:1},{strokeDashoffset:1-e.dataset.draw,duration:1.4,ease:'power2.inOut',immediateRender:false},at));
+const draw=(t,at)=>{all('[data-draw]').forEach((e,k)=>t.fromTo(e,{strokeDashoffset:1},{strokeDashoffset:1-e.dataset.draw,duration:1.4,ease:'power2.inOut',immediateRender:false},at+k*.35));
 all('[data-n]').forEach(e=>t.fromTo(e,{textContent:0},{textContent:+e.dataset.n,duration:1.4,ease:'power2.out',immediateRender:false,snap:{textContent:1/10**e.dataset.d}},at));
-all('[data-bar]').forEach(e=>t.fromTo(e,{scaleX:0},{scaleX:1,duration:1.2,ease:'power3.out',immediateRender:false},at))};
+all('[data-bar]').forEach(e=>t.fromTo(e,{scaleX:0},{scaleX:1,duration:1.2,ease:'power3.out',immediateRender:false},at+1.6))};
 const wave=(t,q,at)=>t.to(all(q),{y:-6,duration:.45,ease:'sine.inOut',stagger:.15,yoyo:true,repeat:1},at);
 const play=on=>{if(on===was)return;was=on;if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;reset();if(!on)return;
 gsap.fromTo(d,{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.6,ease:'power3.out',overwrite:true});
 tl=gsap.timeline().from(all('[data-r]'),{autoAlpha:0,y:12,duration:.5,stagger:.08,ease:'power3.out'},.15);draw(tl,.3);
-loop=gsap.timeline({repeat:-1,delay:2.4});
-if(i===0){light(loop,'.row',0,1.1);wave(loop,'.cards i',.5);wave(loop,'.cards i',3.5);draw(loop,4);loop.to({}, {duration:.1},6)}
-if(i===1){[0,1,2].forEach(n=>loop.call(()=>{if(Date.now()-touched>6000){size(all('[data-w]')[n]);pick(n)}},null,n*2.2));wave(loop,'.gd i',1);wave(loop,'.gd i',5);loop.to({}, {duration:.1},6.5)}
-if(i===2){const m='.v2 p';loop.to(all(m),{autoAlpha:0,duration:.4},0).fromTo(all(m),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.45,stagger:1.1,immediateRender:false},.5);light(loop,'.step',.8,1.1);loop.to({}, {duration:.1},6.5)}
-if(i===3){light(loop,'.row',0,1.1);draw(loop,.2);wave(loop,'.g .big',2.5);loop.to({}, {duration:.1},6)}};
+loop=gsap.timeline({repeat:-1,delay:2});
+if(i===0){light(loop,'.row',0,1.2);draw(loop,6.2);loop.to({},{duration:.1},8.4)}
+if(i===1){[0,1,2].forEach(n=>loop.call(()=>{if(Date.now()-touched>6000){size(all('[data-w]')[n]);pick(n)}},null,n*2.2));wave(loop,'.gd i',6.6);loop.to({},{duration:.1},8.4)}
+if(i===2){const m=all('.v2 p'),s=all('.step');loop.to(m,{autoAlpha:0,duration:.4},0).call(()=>s.forEach(e=>e.classList.remove('lit')),null,0);
+m.forEach((p,k)=>{loop.fromTo(p,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,ease:'power2.out',immediateRender:false},.5+k*1.7);loop.call(()=>s.forEach((e,n)=>e.classList.toggle('lit',n===k)),null,1.3+k*1.7)});loop.to({},{duration:.1},8.4)}
+if(i===3){draw(loop,0);light(loop,'.row',3,1.2);loop.to({},{duration:.1},8.4)}};
 new IntersectionObserver(es=>play(es[es.length-1].isIntersecting),{threshold:.15}).observe(d)});
 document.querySelectorAll('#craft [data-x]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),100)));
 })();
