@@ -190,7 +190,6 @@
 :root{--bg:#120f0b;--head:#0c0a07;--text:#f4ece2;--muted:#b9a993;--body:#d9ccb9;--fo:'Oswald',Impact,sans-serif;--fm:'Montserrat',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;border:0 solid}
 ul,ol{list-style:none}a{color:inherit;text-decoration:none}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--fm);line-height:1.5;overflow-x:hidden}
 @media(pointer:fine) and (min-width:1024px){body,a,button{cursor:none}}
 canvas#gl{position:fixed;top:0;left:0;z-index:-1}
@@ -674,12 +673,18 @@ const onS=()=>{if(!raf)raf=requestAnimationFrame(paint)},tap=e=>gsap.fromTo(e.cu
 hs.addEventListener('scroll',onS,{passive:true});prev.addEventListener('click',tap);next.addEventListener('click',tap);paint();
 return()=>{cancelAnimationFrame(raf);hs.removeEventListener('scroll',onS);prev.removeEventListener('click',tap);next.removeEventListener('click',tap);bar.remove();cards.forEach(c=>{gsap.set(c,{clearProps:'transform,opacity'});const i=c.querySelector('.shot>a');if(i)gsap.set(i,{clearProps:'transform'})})}});
 gsap.matchMedia().add('(min-width:1024px) and (min-height:680px)',()=>{hs.classList.add('pin');
-const dist=()=>Math.max(0,ht.scrollWidth-hs.clientWidth),tw=gsap.to(ht,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs.parentNode,start:'top top',end:()=>'+='+dist(),pin:hs.parentNode,scrub:1,invalidateOnRefresh:true,anticipatePin:1,refreshPriority:1}});
+const dist=()=>Math.max(0,ht.scrollWidth-hs.clientWidth),tw=gsap.to(ht,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs.parentNode,start:'top top',end:()=>'+='+dist(),pin:hs.parentNode,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
 /* keyboard users: bring the focused card into view */
 const focus=e=>{const c=e.target.closest('.ht>.case,.more>div');if(!c||!e.target.matches(':focus-visible'))return;const x=c.getBoundingClientRect().left-ht.getBoundingClientRect().left-hs.clientWidth*.08;scrollTo(0,tw.scrollTrigger.start+Math.max(0,Math.min(dist(),x)))};
 ht.addEventListener('focusin',focus);
 return()=>{hs.classList.remove('pin');ht.removeEventListener('focusin',focus)}});
 ScrollTrigger.addEventListener('refresh',()=>meas())})();
+/* smooth scrolling for in-page links only: CSS smooth scrolling breaks ScrollTrigger's measurements */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hash.length<2)return;const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();el.scrollIntoView({behavior:RM?'auto':'smooth'});history.pushState(null,'',a.hash)});
+/* recalculate pin positions whenever anything above Case Studies changes height (reload, late fonts, images) */
+(function(){let t;const again=()=>{clearTimeout(t);t=setTimeout(()=>ScrollTrigger.refresh(),200)},ro=new ResizeObserver(again);
+for(let el=$('#cases').previousElementSibling;el;el=el.previousElementSibling)ro.observe(el,{box:'border-box'});
+addEventListener('load',again);addEventListener('pageshow',again);document.fonts.ready.then(again);setTimeout(again,3500)})();
 const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.4)e.target.classList.add('play');else if(!e.isIntersecting)e.target.classList.remove('play')}),{threshold:[0,.4]});$$('#cases .shot').forEach(f=>po.observe(f));
 const title=$('#main-title'),desc=$('#main-description'),tCh=[],dCh=[];
 /* sequencing: a group's title starts first, its text follows ~.4s later; items entering together cascade by .12s */
