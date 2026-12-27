@@ -628,6 +628,30 @@ if(!RM)$$('.rv').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 92%',on
 if(!RM)$$('.sg').forEach(el=>{const k=[...el.children];k.forEach(e=>e.style.transition='none');gsap.set(k,{autoAlpha:0,y:26});ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.to(k,{autoAlpha:1,y:0,duration:.65,ease:'power3.out',stagger:.07,delay:gd(el),onComplete:()=>k.forEach(e=>{e.style.transition='';gsap.set(e,{clearProps:'transform,opacity,visibility'})})})})});
 document.addEventListener('toggle',()=>ScrollTrigger.refresh(),true);}
 
+/* one screen transition per project, same order as P: [duration, GSAP ease, draw(ctx, old, new, width, height, progress 0..1)] */
+const hsh=(a,b)=>{const n=Math.sin(a*12.9+b*78.2)*43758.5;return n-Math.floor(n)},
+clip=(g,path,img)=>{g.save();g.beginPath();path();g.clip();g.drawImage(img,0,0);g.restore()};
+const TFX=[
+/* 1 shatter: tiles fly in and lock together */
+[1.1,'power2.out',(g,o,n,W,H,p)=>{g.drawImage(o,0,0);const k=1-p,tw=W/10,th=H/12;for(let r=0;r<12;r++)for(let c=0;c<10;c++){const m=hsh(c,r),a=m*6.283;g.globalAlpha=cl(p*2.2-m*.8);g.drawImage(n,c*tw,r*th,tw,th,c*tw+Math.cos(a)*k*W*.3,r*th+Math.sin(a)*k*W*.3,tw+.5,th+.5)}}],
+/* 2 blinds: horizontal slats open one after another */
+[1,'power2.inOut',(g,o,n,W,H,p)=>{g.drawImage(o,0,0);const h=H/9;clip(g,()=>{for(let i=0;i<9;i++)g.rect(0,i*h,W,h*cl(p*1.8-i*.1)+(p>=1?1:0))},n)}],
+/* 3 iris: a circle opens from the centre with a warm ring */
+[1,'power3.inOut',(g,o,n,W,H,p)=>{g.drawImage(o,0,0);const r=p*Math.hypot(W,H)/2;clip(g,()=>g.arc(W/2,H/2,r,0,6.284),n);if(p<1){g.lineWidth=W*.02;g.strokeStyle='#d9b892';g.beginPath();g.arc(W/2,H/2,r,0,6.284);g.stroke()}}],
+/* 4 pixelate: old view breaks into big blocks, new one sharpens */
+[1.1,'none',(g,o,n,W,H,p)=>{const img=p<.5?o:n,b=1+Math.sin(p*Math.PI)*W/12,w=Math.max(1,Math.round(W/b)),h=Math.max(1,Math.round(H/b));g.imageSmoothingEnabled=false;g.drawImage(img,0,0,w,h);g.drawImage(g.canvas,0,0,w,h,0,0,W,H);g.imageSmoothingEnabled=true}],
+/* 5 glitch: jittering slices and colour bars */
+[.9,'none',(g,o,n,W,H,p)=>{const k=Math.sin(p*Math.PI),step=Math.floor(p*14);g.drawImage(p<.5?o:n,0,0);for(let i=0;i<14;i++){const m=hsh(i,step),y=hsh(step,i)*H,h=H*.02+m*H*.07,dx=(m-.5)*W*.5*k;g.drawImage(hsh(i,step+3)<p?n:o,0,y,W,h,dx,y,W,h);if(m>.6){g.globalAlpha=.35*k;g.fillStyle=i%2?'#62ddf2':'#ff5f57';g.fillRect(dx,y,W,h*.4);g.globalAlpha=1}}}],
+/* 6 slash: diagonal wipe with a light edge */
+[.9,'expo.inOut',(g,o,n,W,H,p)=>{g.drawImage(o,0,0);const s=W*.5,x=p*(W+s);clip(g,()=>{g.moveTo(-s,0);g.lineTo(x,0);g.lineTo(x-s,H);g.lineTo(-s,H)},n);if(p>0&&p<1){g.strokeStyle='#f4ece2';g.lineWidth=W*.018;g.beginPath();g.moveTo(x,0);g.lineTo(x-s,H);g.stroke()}}],
+/* 7 flip: the screen turns over like a card */
+[1,'back.out(1.4)',(g,o,n,W,H,p)=>{const a=Math.cos(Math.min(p,1)*Math.PI),img=a>0?o:n,w=W*Math.max(.02,p>1?1:Math.abs(a));g.fillStyle='#120f0b';g.fillRect(0,0,W,H);g.drawImage(img,(W-w)/2,0,w,H);g.globalAlpha=cl(1-Math.abs(a))*.6;g.fillStyle='#000';g.fillRect((W-w)/2,0,w,H)}],
+/* 8 zoom punch: old view rushes forward, new one settles in */
+[1,'power3.out',(g,o,n,W,H,p)=>{const z=(img,k,a)=>{g.globalAlpha=cl(a);g.drawImage(img,(W-W*k)/2,(H-H*k)/2,W*k,H*k)};g.fillStyle='#120f0b';g.fillRect(0,0,W,H);z(n,1.6-.6*p,1);z(o,1+p*1.4,1-p*1.6)}],
+/* 9 curtain: old view splits down the middle and slides away */
+[1.1,'power4.inOut',(g,o,n,W,H,p)=>{g.drawImage(n,0,0);const h=W/2,d=p*h;g.drawImage(o,0,0,h,H,-d,0,h,H);g.drawImage(o,h,0,h,H,h+d,0,h,H);if(p<1){g.globalAlpha=.5*(1-p);g.fillStyle='#d9b892';g.fillRect(h-d-4,0,4,H);g.fillRect(h+d,0,4,H)}}],
+/* 10 liquid: columns drop in with a wave */
+[1.2,'power2.inOut',(g,o,n,W,H,p)=>{g.drawImage(o,0,0);const w=W/24;for(let i=0;i<24;i++){const q=cl(p*1.7-(Math.sin(i*.55)+1)*.35);if(q>0)g.drawImage(n,i*w,0,w,H,i*w,(q-1)*H,w+.6,H)}}]];
 /* work: sticky retro computer + project panels */
 (function(){const st=$('.stg');if(!st)return;const panels=$$('.wp'),ind=$$('#sli i'),slt=$('#slt'),cv=$('#pcv');let ren,ok=glOK;
 const fail=()=>{ok=false;st.classList.add('nogl');panels.forEach((p,i)=>{const w=p.querySelector('.wpi');w.prepend(mk(i));w.classList.add('rv')})};
@@ -635,30 +659,35 @@ const dec=el=>{if(RM)return;const o=el.dataset.o||(el.dataset.o=el.textContent),
 const g=cv.getContext('2d');if(!g){fail();return}
 /* photo of a dual-screen laptop; screenshots are drawn onto its two displays, with a floating phone */
 const mkc=P.map((_,i)=>mk(i)),lap=new Image();lap.src='assets/laptop.webp';
-const mkcv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},page=mkcv(595,747),x=page.getContext('2d'),buf=mkcv(595,747),bc=buf.getContext('2d'),phc=mkcv(300,650),px=phc.getContext('2d');
+const mkcv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},page=mkcv(595,747),x=page.getContext('2d'),phc=mkcv(300,650),px=phc.getContext('2d');
+/* per screen: the frame being left (old) and the frame being drawn (nw) */
+const scr=[page,phc].map(c=>({c,old:mkcv(c.width,c.height),nw:mkcv(c.width,c.height)})),tr={p:1};let fxi=0,shown='';
 let box=null,dpr=1,mx=0,my=0;
 const fxs=panels.map(p=>{const hc=sp(p.querySelector('h3')),wc=sp(p.querySelector('.wnum')),rest=[...p.querySelectorAll('.wpi>.n,.wpi>p:not(.n),.wpi>.tg,.wpi>.cta')];if(!RM)gsap.set([...hc,...wc,...rest],{autoAlpha:0});return{hc,wc,rest}});
 const fx=i=>{if(RM)return;const f=fxs[i];gsap.killTweensOf([...f.hc,...f.wc,...f.rest]);
 gsap.fromTo(f.wc,{yPercent:115,rotate:10,autoAlpha:0},{yPercent:0,rotate:0,autoAlpha:1,duration:.9,ease:'power4.out',stagger:.05});
 gsap.fromTo(f.hc,{yPercent:115,rotate:8,autoAlpha:0},{yPercent:0,rotate:0,autoAlpha:1,duration:.8,ease:'power4.out',stagger:.018,delay:.08});
 gsap.fromTo(f.rest,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,ease:'power3.out',stagger:.08,delay:.28,clearProps:'transform'})};
-const SLOT=7;let si=-1,site,t0=0,idx=-1,fl=0,ry=-.28,rx=.14,gl_=0,vis=false,tl=0,last=0;
+const SLOT=7;let site,t0=0,idx=-1,fl=0,ry=-.28,rx=.14,vis=false,tl=0,last=0;
 function screens2(t){const c0=mkc[Math.max(0,idx)],list=c0.shots||[],n=list.length;
 if(c0.more)c0.more();
 let cur=c0,q;
 if(n>1&&!RM){/* one site at a time: short pause, scroll to the bottom, short pause, next */
 const e=Math.max(0,t-t0),k=Math.floor(e/SLOT)%n;q=cl((e%SLOT-.8)/(SLOT-1.6));cur=list[k];
-if(k!==si){if(si>=0)gl_=1;si=k}}
+}
 else{const q0=RM?0:Math.max(0,t-t0-1)/16%2;q=q0<1?q0:2-q0;if(n)cur=list[0]}
 const label=`Project ${idx+1} of ${P.length}`+(n>1&&cur.host?` · ${cur.host}`:'');if(slt.textContent!==label)slt.textContent=label;
 site=cur.url;
+const key=idx+':'+(cur.url||'');
+if(key!==shown){shown=key;fxi=Math.max(0,idx)%TFX.length;gsap.killTweensOf(tr);
+if(!RM){scr.forEach(s=>{const o=s.old.getContext('2d');o.clearRect(0,0,s.c.width,s.c.height);o.drawImage(s.c,0,0)});tr.p=0;gsap.to(tr,{p:1,duration:TFX[fxi][0],ease:TFX[fxi][1]})}}
 x.fillStyle='#120f0b';x.fillRect(0,0,595,747);
 /* one tall page: upper half of the buffer goes to the top display, lower half to the bottom display */
 if(cur.d){const k=595/cur.d.naturalWidth,full=cur.d.naturalHeight*k,off=Math.max(0,full-747)*q;x.drawImage(cur.d,0,-off,595,full)}else x.drawImage(c0,0,0,595,372);
 /* short screenshot (no full page captured yet): the lower display shows a soft reflection instead of a blank */
 if(!cur.d||cur.d.naturalHeight*595/cur.d.naturalWidth<500){x.save();x.globalAlpha=.22;x.translate(0,746);x.scale(1,-1);x.drawImage(cur.d||c0,0,0,595,373);x.restore()}
-if(gl_>.02&&!RM){bc.clearRect(0,0,595,747);bc.drawImage(page,0,0);x.fillStyle='#120f0b';x.fillRect(0,0,595,747);const k=gl_*gl_,tw=595/10,th=747/12;for(let r=0;r<12;r++)for(let c=0;c<10;c++){const n=Math.sin(c*12.9+r*78.2)*43758.5,m=n-Math.floor(n),a=m*6.283;x.globalAlpha=1-k*m;x.drawImage(buf,c*tw,r*th,tw,th,c*tw+Math.cos(a)*k*90*m,r*th+Math.sin(a)*k*90*m,tw+.5,th+.5)}x.globalAlpha=1;gl_*=.9}
-px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(c0,295,44,210,456,0,0,300,650);px.restore()}
+px.clearRect(0,0,300,650);px.save();px.beginPath();px.moveTo(18,0);px.arcTo(300,0,300,650,18);px.arcTo(300,650,0,650,18);px.arcTo(0,650,0,0,18);px.arcTo(0,0,300,0,18);px.clip();if(cur.m&&cur.m.naturalWidth)pane(px,cur.m,0,0,300,650,q);else px.drawImage(c0,295,44,210,456,0,0,300,650);px.restore();
+if(tr.p!==1)scr.forEach(s=>{const W=s.c.width,H=s.c.height,n=s.nw.getContext('2d'),g=s.c.getContext('2d');n.clearRect(0,0,W,H);n.drawImage(s.c,0,0);g.save();g.clearRect(0,0,W,H);TFX[fxi][2](g,s.old,s.nw,W,H,tr.p);g.restore()})}
 function render(t){const W=cv.width,H=cv.height,sm=innerWidth<991,pad=(sm?34:90)*dpr,sc=Math.min(W/1860,(H-pad)/1280)*(innerWidth>=1280?.85:1),ox=(W-1860*sc)/2,oy=(H-pad-1280*sc)/2+(RM?0:Math.sin(t*1.2)*7*sc);
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(sc,0,0,sc,ox+(RM?0:mx*14*dpr),oy+(RM?0:my*9*dpr));box={sc,ox,oy};
 const glow=g.createRadialGradient(850,1200,0,850,1200,800);glow.addColorStop(0,'rgba(217,150,100,.28)');glow.addColorStop(1,'rgba(217,150,100,0)');g.fillStyle=glow;g.fillRect(-60,400,1860,1600);
@@ -671,7 +700,7 @@ const py=450+(RM?0:Math.sin(t*1.5+2)*16),rr=(a,b,w,h,r,c)=>{g.fillStyle=c;g.begi
 edge=g.createLinearGradient(1420,0,1790,0);[[0,'#2b2620'],[.025,'#a2968a'],[.07,'#4a433b'],[.93,'#4a433b'],[.975,'#8d8276'],[1,'#25201b']].forEach(q=>edge.addColorStop(q[0],q[1]));
 rr(1420,py,370,772,34,edge);rr(1427,py+5,356,760,29,'#0b0a09');g.drawImage(phc,1439,py+18,332,734);rr(1570,py+9,70,5,2,'#2a2622')}
 
-function setI(i){if(i===idx)return;idx=i;si=-1;site=null;t0=performance.now()/1000;ind.forEach((e,k)=>e.classList.toggle('on',k<=i));slt.textContent=`Project ${i+1} of ${P.length}`;panels.forEach((p,k)=>p.classList.toggle('on',k===i));gl_=1;fx(i)}
+function setI(i){if(i===idx)return;idx=i;site=null;t0=performance.now()/1000;ind.forEach((e,k)=>e.classList.toggle('on',k<=i));slt.textContent=`Project ${i+1} of ${P.length}`;panels.forEach((p,k)=>p.classList.toggle('on',k===i));fx(i)}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;dpr=Math.min(devicePixelRatio,2);cv.width=w*dpr;cv.height=h*dpr}
 size();addEventListener('resize',size);
 cv.addEventListener('click',()=>{const u=site||cover(P[Math.max(0,idx)]);if(u)window.open(u,'_blank','noopener')});
@@ -679,7 +708,7 @@ function loop(now){if(!vis)return;requestAnimationFrame(loop);const dt=Math.min(
 const mobv=innerWidth<991;
 if(mobv){const sb=cv.getBoundingClientRect().bottom,thr=sb+.72*(innerHeight-sb);let kk=0;for(let q=0;q<panels.length;q++){if(panels[q].getBoundingClientRect().top<=thr)kk=q;else break}const r=panels[kk].getBoundingClientRect();fl=kk+cl((thr-r.top)/Math.max(1,r.height));setI(kk);panels.forEach(p=>{const c=Math.max(0,sb-p.getBoundingClientRect().top);p.style.clipPath=c?`inset(${c}px -40px 0 -40px)`:''})}
 else{panels.forEach(p=>p.style.clipPath='');const p0=panels[0].getBoundingClientRect();fl=(innerHeight/2-p0.top)/p0.height;setI(Math.max(0,Math.min(P.length-1,Math.floor(fl))))}
-const k=1-Math.pow(.915,dt/16.7);mx+=(Ra.x-mx)*k;my+=(Ra.y-my)*k;if(now-tl>33){tl=now;screens2(t)}render(t)}
+const k=1-Math.pow(.915,dt/16.7);mx+=(Ra.x-mx)*k;my+=(Ra.y-my)*k;if(now-tl>33||tr.p!==1){tl=now;screens2(t)}render(t)}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=0;requestAnimationFrame(loop)}else if(!v)vis=false},{threshold:0}).observe(st);
 })();
 /* contact form: sends straight to the inbox through FormSubmit (AJAX) */
