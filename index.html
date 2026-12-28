@@ -1140,7 +1140,9 @@ if(i===1){[0,1,2].forEach(n=>loop.call(()=>{if(Date.now()-touched>6000){size(all
 if(i===2){const m=all('.v2 p'),s=all('.step');loop.to(m,{autoAlpha:0,duration:.4},0).call(()=>s.forEach(e=>e.classList.remove('lit')),null,0);
 m.forEach((p,k)=>{loop.fromTo(p,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,ease:'power2.out',immediateRender:false},.5+k*1.7);loop.call(()=>s.forEach((e,n)=>e.classList.toggle('lit',n===k)),null,1.3+k*1.7)});loop.to({},{duration:.1},8.4)}
 if(i===3){draw(loop,0);light(loop,'.row',3,1.2);loop.to({},{duration:.1},8.4)}};
-new IntersectionObserver(es=>play(es[es.length-1].isIntersecting),{threshold:.15}).observe(d)});
+const panel=d.closest('.xp');let seen=false;const sync=()=>play(seen&&panel.classList.contains('on'));
+new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;sync()},{threshold:.15}).observe(d);
+new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class']})});
 document.querySelectorAll('#craft [data-x]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),100)));
 })();
 </script>
@@ -1210,5 +1212,43 @@ const bars=v.querySelector('.fps div');bars.append(bars.firstElementChild);bars.
 .v3 .fps div{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:4px}.v3 .fps i{flex:1;height:8%;background:#d9b892;border-radius:2px}
 .xf{display:grid}.xf>*{grid-area:1/1}.xf>:nth-child(2){animation:xf 9s infinite}@keyframes xf{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 .sdk canvas{display:block;width:100%;aspect-ratio:16/9}.sph canvas{display:block;width:100%;aspect-ratio:390/844;border-radius:14px}
+</style>
+<style id="craft-compact">
+@media(max-width:359px){#craft .xtabs b{font-size:.62rem}}
+/* phones and tablets: mockup first, skills as small chips, everything in about one screen */
+@media(max-width:1023px){
+#craft .xp{padding:.75rem;border-radius:18px}
+#craft .xp.on{display:flex;flex-direction:column}
+#craft .xh{order:0;margin:0 0 .6rem}#craft .xh h3{display:none}#craft .xh p{margin:0}
+#craft .xdemo{order:1;margin:0;min-height:0}
+#craft .xp ul,#craft .xp ul+ul{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:.6rem 0 0}
+#craft .xp ul+ul{margin-top:5px}
+#craft .xp li span,#craft .xp .r1 li span{height:auto;padding:.28rem .6rem;border-radius:99px;font-size:.72rem}
+#craft .xp li span::after{display:none}
+#craft .xbar{display:flex;align-items:center;gap:5px;padding:.45rem .7rem;background:#0b0a09;font-size:.7rem;color:#9d917f}
+#craft .xbar i{width:7px;height:7px;border-radius:50%;background:#4a433b}#craft .xbar b{margin-left:.3rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#craft .xbar em{margin-left:auto;font-style:normal;color:#d9b892;white-space:nowrap}
+#craft .xv{padding:8px;gap:8px;font-size:11px}
+#craft .xv .bx{padding:8px}
+#craft .xv .row{padding:4px 0;gap:4px}
+#craft .xv .big{font-size:18px}#craft .xv small{font-size:10px}
+#craft .xv.v0{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#craft .v0 .pill{display:none}
+#craft .xv.v0>.pv{min-height:170px;padding:0}
+#craft .v0 .flow{grid-column:1/-1}
+#craft .v1 .code{display:none}
+#craft .v1 .gd{min-height:40px}
+#craft .xv.v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#craft .v2 br{display:none}
+#craft .v2 p{margin-top:5px;padding:5px 7px}#craft .v2 p.me{margin-left:10px}
+#craft .v2 .step{margin:6px 0 0 14px;padding:5px 7px}
+#craft .v2 .step::before{left:-13px}#craft .v2 .step::after{left:-9px}
+#craft .v3 .low{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#craft .v3 .row{flex-direction:column;align-items:flex-start;gap:0}
+#craft .v3 .row:nth-of-type(n+6){display:none}
+#craft .v3 .fps div{height:24px}
+}
+@media(min-width:640px) and (max-width:1023px){#craft .xo .xp{max-width:640px;margin-inline:auto}}
+@media(min-width:1024px) and (max-width:1279px){#craft .xstage .xp{column-gap:2rem}#craft .xh h3{font-size:36px}}
 </style>
 </body></html>
