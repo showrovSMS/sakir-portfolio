@@ -33,7 +33,7 @@ jobs:
         run: |
           cp capture.mjs index.html "$RUNNER_TEMP/pw/"
           if [ "${{ inputs.force }}" != "true" ]; then cp -r shots "$RUNNER_TEMP/pw/" 2>/dev/null || true; fi
-          (cd "$RUNNER_TEMP/pw" && FORCE="${{ inputs.force && '1' || '' }}" node capture.mjs)
+          (cd "$RUNNER_TEMP/pw" && FORCE="${{ inputs.force && '1' || '' }}" xvfb-run -a node capture.mjs)
       - name: Save to the repository
         if: always() # also after a timeout or cancel
         run: |
