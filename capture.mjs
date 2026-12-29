@@ -4,7 +4,7 @@ import { chromium, devices } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
-const data = html.slice(html.indexOf('const lk='), html.indexOf('function casesHTML'));
+const data = html.slice(html.search(/const\s+lk\s*=/), html.indexOf('function casesHTML'));
 const { P, CS, links, file } = new Function(data + 'return {P,CS,links,file}')();
 const urls = [...new Set([...P.flatMap(links), ...CS.map(c => c[8])].filter(Boolean))];
 
