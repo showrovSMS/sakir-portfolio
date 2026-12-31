@@ -4,9 +4,14 @@ import { chromium, devices } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
-const data = html.slice(html.search(/const\s+lk\s*=/), html.indexOf('function casesHTML'));
+const data = html.slice(html.search(/const\s+LN\s*=/), html.indexOf('function casesHTML'));
 const { P, CS, links, file } = new Function(data + 'return {P,CS,links,file}')();
 const urls = [...new Set([...P.flatMap(links), ...CS.map(c => c[8])].filter(Boolean))];
+
+// Output format: FORMAT=webp|jpg|png (default webp)
+const EXT = ['webp', 'jpg', 'png'].includes(process.env.FORMAT) ? process.env.FORMAT : 'webp';
+const TYPE = `image/${EXT === 'jpg' ? 'jpeg' : EXT}`;
+const save = (path, b64) => { writeFileSync(path, Buffer.from(b64, 'base64')); for (const x of ['webp', 'jpg', 'png']) if (x !== EXT) rmSync(path.replace(/\w+$/, x), { force: true }); };
 
 const SCROLL_STORY = /tidefold|nova/i; // add more sites here
 
@@ -33,15 +38,15 @@ async function shootVisible(url, path) {
       await page.waitForTimeout(3000);
     }
     const sheet = await b.newPage();
-    const out = await sheet.evaluate(async frames => {
+    const out = await sheet.evaluate(async ({ frames, type }) => {
       const c = Object.assign(document.createElement('canvas'), { width: 864, height: 540 * frames.length });
       for (let i = 0; i < frames.length; i++) {
         const im = new Image(); im.src = 'data:image/jpeg;base64,' + frames[i]; await im.decode();
         c.getContext('2d').drawImage(im, 0, i * 540, 864, 540);
       }
-      return c.toDataURL('image/jpeg', 0.75).split(',')[1];
-    }, frames);
-    writeFileSync(path, Buffer.from(out, 'base64'));
+      return c.toDataURL(type, 0.75).split(',')[1];
+    }, { frames, type: TYPE });
+    save(path, out);
   } finally { await b.close(); }
 }
 
@@ -73,14 +78,14 @@ async function shoot(page, path, max) {
       frames.push((await page.screenshot({ type: 'jpeg', quality: 90 })).toString('base64'));
     }
     const sheet = await page.context().browser().newPage();
-    const out = await sheet.evaluate(async frames => {
+    const out = await sheet.evaluate(async ({ frames, type }) => {
       const ims = await Promise.all(frames.map(async d => { const i = new Image(); i.src = 'data:image/jpeg;base64,' + d; await i.decode(); return i; }));
       const c = Object.assign(document.createElement('canvas'), { width: ims[0].width, height: ims[0].height * ims.length });
       ims.forEach((im, k) => c.getContext('2d').drawImage(im, 0, k * im.height));
-      return c.toDataURL('image/jpeg', 0.75).split(',')[1];
-    }, frames);
+      return c.toDataURL(type, 0.75).split(',')[1];
+    }, { frames, type: TYPE });
     await sheet.close();
-    writeFileSync(path, Buffer.from(out, 'base64'));
+    save(path, out);
     return;
   }
   const slices = [];
@@ -107,7 +112,7 @@ async function shoot(page, path, max) {
   }
   const scale = await page.evaluate(() => devicePixelRatio);
   const sheet = await page.context().browser().newPage();
-  const out = await sheet.evaluate(async ({ slices, width, scale, total }) => {
+  const out = await sheet.evaluate(async ({ slices, width, scale, total, type }) => {
     const c = Object.assign(document.createElement('canvas'), { width: Math.round(width * scale), height: Math.round(total * scale) });
     const g = c.getContext('2d');
     for (const s of slices) {
@@ -115,10 +120,10 @@ async function shoot(page, path, max) {
       const sy = Math.round(s.top * scale), h = Math.min(im.height - sy, c.height - Math.round(s.at * scale));
       g.drawImage(im, 0, sy, c.width, h, 0, Math.round(s.at * scale), c.width, h);
     }
-    return c.toDataURL('image/jpeg', 0.75).split(',')[1];
-  }, { slices, width, scale, total: Math.min(covered, max) });
+    return c.toDataURL(type, 0.75).split(',')[1];
+  }, { slices, width, scale, type: TYPE, total: Math.min(covered, max) });
   await sheet.close();
-  writeFileSync(path, Buffer.from(out, 'base64'));
+  save(path, out);
 }
 
 mkdirSync('shots', { recursive: true });
@@ -131,7 +136,7 @@ for (const url of urls) {
   let ok = true;
   for (const [view, { options, max }] of Object.entries(views)) {
     if (view === 'desktop' && VISIBLE.test(url)) {
-      try { await shootVisible(url, `shots/${name}-desktop.jpg`); console.log('saved', name, view); }
+      try { await shootVisible(url, `shots/${name}-desktop.${EXT}`); console.log('saved', name, view); }
       catch (e) { ok = false; console.log('failed', name, view, e.message); }
       continue;
     }
@@ -144,7 +149,7 @@ for (const url of urls) {
       if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}`); // do not save error pages
       await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(8000); // preloaders and intro animations
-      await shoot(page, `shots/${name}-${view}.jpg`, max);
+      await shoot(page, `shots/${name}-${view}.${EXT}`, max);
       console.log('saved', name, view);
     } catch (e) {
       ok = false;
@@ -158,8 +163,8 @@ for (const url of urls) {
 }
 await Promise.race([browser.close(), new Promise(r => setTimeout(r, 10000))]);
 if (process.env.FORCE) { // remove screenshots of links that no longer exist
-  const keep = new Set(urls.flatMap(u => [`${file(u)}-desktop.jpg`, `${file(u)}-mobile.jpg`]));
-  for (const f of readdirSync('shots')) if (f.endsWith('.jpg') && !keep.has(f)) rmSync(`shots/${f}`);
+  const keep = new Set(urls.flatMap(u => ['webp', 'jpg', 'png'].flatMap(x => [`${file(u)}-desktop.${x}`, `${file(u)}-mobile.${x}`])));
+  for (const f of readdirSync('shots')) if (/-(desktop|mobile)\.(webp|jpg|png)$/.test(f) && !keep.has(f)) rmSync(`shots/${f}`);
 }
 writeFileSync('shots/done.json', JSON.stringify(done, null, 2));
 process.exit(0); // a frozen page must not keep the job running

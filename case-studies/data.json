@@ -1,13 +1,4 @@
 {
-  "growmodo-landing-pages": {
-    "about": "This example is RL Siteworx, a site utility and earthwork contractor. The site presents its services, clients and working process.",
-    "features": [
-      "Hero section with a clear get started action",
-      "Service cards for site utilities, public works infrastructure and earthwork",
-      "Client logos and testimonials",
-      "A numbered step-by-step process section"
-    ]
-  },
   "medvirtual-platform": {
     "about": "medvirtual.ai is the website of MedVirtual, a company that connects independent healthcare practices in the US with HIPAA-trained virtual medical assistants.",
     "features": [
@@ -15,6 +6,17 @@
       "Profiles of virtual medical assistants",
       "A cost savings calculator comparing in-house staff with a virtual assistant",
       "A consultation booking call to action, client logos and announcements"
+    ],
+    "delivery": "Reusable Webflow components keep new sections consistent and easier to maintain after launch.",
+    "results": [
+      [
+        "For visitors",
+        "Staffing roles and assistant profiles are presented before the consultation booking step."
+      ],
+      [
+        "For the team",
+        "Performance and accessibility work sits alongside ongoing page updates."
+      ]
     ]
   },
   "nova-ai-website-chatbot": {
@@ -24,6 +26,17 @@
       "A fallback reply when information is missing",
       "File uploads, voice and multilingual replies",
       "Installation with a single script tag"
+    ],
+    "delivery": "Packaged as a single script tag, with custom branding, so it can be added to an existing site.",
+    "results": [
+      [
+        "For visitors",
+        "Common questions on services, prices and timelines can be asked directly in the chat."
+      ],
+      [
+        "When unsure",
+        "A fallback reply covers information the business has not provided."
+      ]
     ]
   },
   "store-republic-performance": {
@@ -33,6 +46,17 @@
       "Service cards for hosting, website and app development",
       "About sections with illustrations",
       "Customer testimonials, key figures and a newsletter signup"
+    ],
+    "delivery": "Compatibility fixes and responsive adjustments applied to the existing site.",
+    "results": [
+      [
+        "On mobile",
+        "Layouts and service cards adapt to small screens."
+      ],
+      [
+        "Across browsers",
+        "Cross-platform compatibility issues were fixed."
+      ]
     ]
   },
   "tidefold-workspace-template": {
@@ -42,6 +66,17 @@
       "Sound toggle",
       "Monthly and yearly pricing switch",
       "FAQ accordion"
+    ],
+    "delivery": "A React build with sample content that can be swapped for real product copy.",
+    "results": [
+      [
+        "Storytelling",
+        "The Three.js scroll story introduces the product step by step."
+      ],
+      [
+        "Decision points",
+        "Pricing switch and FAQ accordion put common questions on the same page."
+      ]
     ]
   }
 }

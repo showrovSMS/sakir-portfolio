@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<script src="../img.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store Republic Performance: Case Study | Sakir Showrov</title>
 <meta name="description" content="Frontend improvements for the Store Republic website, focused on speed and mobile experience."><link rel="canonical" href="https://sakir-portfolio-sable.vercel.app/case-studies/store-republic-performance.html">
@@ -8,13 +11,43 @@
 <link rel="icon" href="../favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="../hd.css">
 </head>
 <body>
-<header class="nav"><div class="w">
-  <a class="logo" href="../">SAKIR</a>
-  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
-  <nav><a href="../#about">About</a><a href="../#work">Work</a><a href="../#cases">Case studies</a><a href="../#craft">Expertise</a><a class="btn p" href="../#contact">Let’s talk</a></nav>
-</div><div class="progress"></div></header>
+<header id="hd">
+      <nav class="container" aria-label="Main"><a class="logo" href="../#home" data-cursor="400"
+            aria-label="Sakir, home"><svg viewBox="-2 -1 114 19" aria-hidden="true">
+               <path
+                  d="M20 1.5H6a3.25 3.25 0 0 0 0 6.5h9a3.25 3.25 0 0 1 0 6.5H0M28 16l10-14.5L48 16M58 0v16M73 1L60 8l13 7M82 0v16M90 1.5h13a3.5 3.5 0 0 1 0 7H91.300V16M101 8.5l8 7.500" />
+               <path class="tri" d="M38 9.500L41.500 15h-7z" />
+            </svg></a>
+         <ul class="nl">
+            <li class="sec"><a href="../#about">About</a></li>
+            <li class="sec"><a href="../#work">Work</a></li>
+            <li class="sec"><a href="../#cases" aria-current="true">Case studies</a></li>
+            <li class="sec"><a href="../#services">Services</a></li>
+         </ul>
+         <div class="act"><a class="talk" href="../#contact">Let’s talk</a><button class="bg" type="button"
+               aria-expanded="false" aria-controls="dm"><span>Menu</span><em aria-hidden="true"></em></button></div>
+      </nav>
+      <ul class="dm" id="dm">
+         <li><a href="../#about" data-img="../shots/medvirtual-desktop.jpg"><b>About</b><span>Who I am</span><i
+                  aria-hidden="true"></i></a></li>
+         <li><a href="../#experience" data-img="../shots/storerepublic-desktop.jpg"><b>Experience</b><span>Where I’ve
+                  worked</span><i aria-hidden="true"></i></a></li>
+         <li><a href="../#craft" data-img="../assets/shopify-desktop.jpg"><b>Expertise</b><span>WordPress, Webflow, Shopify,
+                  frontend</span><i aria-hidden="true"></i></a></li>
+         <li><a href="../#work" data-img="../shots/everlinecruise-com-desktop.jpg"><b>Work</b><span>Selected websites</span><i
+                  aria-hidden="true"></i></a></li>
+         <li><a href="../#cases" data-img="../shots/tidefold-desktop.jpg"><b>Case studies</b><span>How projects were
+                  built</span><i aria-hidden="true"></i></a></li>
+         <li><a href="../#services" data-img="../shots/nova-desktop.jpg"><b>Services</b><span>What I can do for you</span><i
+                  aria-hidden="true"></i></a></li>
+         <li><a href="../#contact" data-img="../shots/latorre-gr-desktop.jpg"><b>Contact</b><span>Start a
+                  conversation</span><i aria-hidden="true"></i></a></li>
+      </ul>
+   </header>
 <main>
 <div class="w hero">
   <div><p class="crumb"><a href="../#cases">Case studies</a> / Frontend</p><h1>Store <span>Republic Performance</span></h1><p class="lead">Frontend improvements for the Store Republic website, focused on speed and mobile experience.</p><div class="tags"><i>Frontend</i><i>Performance</i><i>Responsive</i></div>
@@ -23,9 +56,9 @@
 </div>
 <div class="w stats"><div class="rv"><small>Sector</small><b>Frontend</b></div><div class="rv"><small>Platform</small><b>Frontend</b></div><div class="rv"><small>Focus</small><b>Performance, Responsive</b></div></div>
 <section class="w split"><h2>The project</h2><p class="big rv">Store Republic is a software company offering domain and hosting, website development and app development services.</p></section>
-<section class="w"><h2>Challenge and approach</h2><ol class="steps"><li class="rv"><small>Challenge</small><p>The site needed faster load times and a smoother experience across devices.</p></li><li class="rv"><small>Approach</small><p>Frontend optimisation, cross-platform compatibility fixes and mobile responsiveness work.</p></li></ol></section>
+<section class="w"><h2>Challenge and approach</h2><ol class="steps"><li class="rv"><small>Challenge</small><p>The site needed faster load times and a smoother experience across devices.</p></li><li class="rv"><small>Approach</small><p>Frontend optimisation, cross-platform compatibility fixes and mobile responsiveness work.</p></li><li class="rv"><small>Delivery</small><p>Compatibility fixes and responsive adjustments applied to the existing site.</p></li></ol></section>
 <section class="w"><h2>Implementation</h2><p class="rv"><b>My role:</b> Frontend Developer, full-time on-site at Store Republic</p><ul class="feats"><li class="rv">Domain search in the hero</li><li class="rv">Service cards for hosting, website and app development</li><li class="rv">About sections with illustrations</li><li class="rv">Customer testimonials, key figures and a newsletter signup</li></ul></section>
-<section class="w"><h2>Result</h2><ol class="steps"><li class="rv hi"><p>Faster page loads and a smoother browsing experience.</p></li></ol></section>
+<section class="w"><h2>Result</h2><ol class="steps"><li class="rv hi"><small>Outcome</small><p>Faster page loads and a smoother browsing experience.</p></li><li class="rv hi"><small>On mobile</small><p>Layouts and service cards adapt to small screens.</p></li><li class="rv hi"><small>Across browsers</small><p>Cross-platform compatibility issues were fixed.</p></li></ol></section>
 <section class="w" id="explore"><div class="row"><h2>Explore the site</h2><div class="switch" role="group" aria-label="Screen size"><button type="button" class="on" data-v="desk">Desktop</button><button type="button" data-v="mob">Mobile</button></div></div>
   <div class="viewer desk rv"><div class="top"><i></i><i></i><i></i><span>storerepublic.com</span></div><div class="scroll" tabindex="0" aria-label="Scrollable screenshot"><img src="../shots/storerepublic-desktop.jpg" data-desk="../shots/storerepublic-desktop.jpg" data-mob="../shots/storerepublic-mobile.jpg" alt="Store Republic Performance full page" loading="lazy"></div></div>
   <p class="hint">Scroll inside the frame to see the whole page.</p></section>
@@ -36,6 +69,7 @@
   <div><a href="../#work">Work</a><a href="../#cases">Case studies</a><a href="../#contact">Contact</a></div>
   <div><a href="https://www.linkedin.com/in/sakir-md-showrov-133497159/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/showrovSMS" target="_blank" rel="noopener">GitHub</a><a href="../assets/Sakir_Showrov_CV.pdf" download>Download CV</a></div></div>
   <p class="w copy">© 2026 Sakir Md Showrov</p></footer>
+<script src="nav.js"></script>
 <script src="case.js"></script>
 </body>
 </html>

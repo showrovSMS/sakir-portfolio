@@ -1,0 +1,6 @@
+{
+  "name": "sakir-portfolio",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "dependencies": { "nodemailer": "^7.0.0" }
+}

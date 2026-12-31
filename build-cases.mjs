@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
-const { CS, file, host } = new Function(html.slice(html.indexOf('const lk='), html.indexOf('function casesHTML')) + 'return {CS,file,host}')();
+const { CS, file, host } = new Function(html.slice(html.search(/const\s+LN\s*=/), html.indexOf('function casesHTML')) + 'return {CS,file,host}')();
 const tpl = readFileSync('case-studies/template.html', 'utf8');
 const extra = JSON.parse(readFileSync('case-studies/data.json', 'utf8'));
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -21,7 +21,7 @@ list.forEach(([sector, name, summary, tags, challenge, approach, result, label, 
     platform: tags[0], focus: tags.slice(1).join(', '), host: host(live),
     desktop: shot(live, 'desktop'), mobile: shot(live, 'mobile'),
     role: id.startsWith('medvirtual') ? 'Webflow Developer, full-time remote at MedVirtual' : id.startsWith('growmodo') ? 'Webflow Developer, full-time remote at Growmodo' : id.startsWith('store') ? 'Frontend Developer, full-time on-site at Store Republic' : 'Own demo project',
-    about: extra[id]?.about ?? summary, features: (extra[id]?.features ?? tags).map(f => `<li class="rv">${f}</li>`).join(''),
+    about: extra[id]?.about ?? summary, delivery: extra[id]?.delivery ?? '', extraResults: (extra[id]?.results ?? []).map(([k, v]) => `<li class="rv hi"><small>${k}</small><p>${v}</p></li>`).join(''), features: (extra[id]?.features ?? tags).map(f => `<li class="rv">${f}</li>`).join(''),
   };
   writeFileSync(`case-studies/${id}.html`, tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ''));
   console.log('built', id);

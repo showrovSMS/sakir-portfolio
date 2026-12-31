@@ -22,3 +22,6 @@ footer{border-top:1px solid var(--ln);padding-top:3rem}footer>.w:first-child{dis
 @media(max-width:860px){.burger{display:block}.nav nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:.8rem;padding-bottom:1rem}.nav nav.open{display:flex}
 .hero,.split,.steps,.feats,.more{grid-template-columns:1fr}.hero{gap:2rem;padding-top:2rem}section{padding-top:3.5rem}.stats{grid-template-columns:1fr}.stats>div+div{border-left:0;border-top:1px solid var(--ln)}.scroll{height:60vh}footer>.w:first-child{grid-template-columns:1fr 1fr}footer>.w:first-child>div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}

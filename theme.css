@@ -1,0 +1,14 @@
+/* Light theme: invert the dark design (hue kept), then restore photos and screenshots */
+:root[data-theme="light"]{filter:invert(.93) hue-rotate(180deg);background:#120f0b}
+:root[data-theme="light"] :is(img,video,#pcv,.soonc){filter:hue-rotate(180deg) invert(1)}
+#tt{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid rgba(244,236,226,.3)!important;border-radius:99px!important;color:#e8cfae;background:none;cursor:pointer}
+#tt:hover{border-color:currentColor!important}
+#tt svg{width:22px;height:22px;transition:transform .6s cubic-bezier(.5,1.6,.4,1)}
+#tt .core,#tt .bite,#tt .rays{transition:.5s cubic-bezier(.5,1.6,.4,1);transform-origin:12px 12px}
+#tt .core{r:8px}#tt .rays{opacity:0;transform:scale(.4) rotate(-90deg)}
+:root[data-theme="light"] #tt svg{transform:rotate(90deg)}
+:root[data-theme="light"] #tt .core{r:4.5px}
+:root[data-theme="light"] #tt .bite{transform:translate(9px,-9px)}
+:root[data-theme="light"] #tt .rays{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){#tt svg,#tt .core,#tt .bite,#tt .rays{transition:none}}
