@@ -12,3 +12,52 @@
 :root[data-theme="light"] #tt .rays{opacity:1;transform:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){#tt svg,#tt .core,#tt .bite,#tt .rays{transition:none}}
+
+/* Pixel: the mascot hanging from the theme button */
+#tt{position:relative;overflow:visible!important}
+#tt>svg{width:22px;height:22px}
+#tt .px{position:absolute;left:50%;top:100%;width:36px;margin-left:-18px;transform-origin:50% 0;animation:pxswing 3.2s ease-in-out infinite alternate;pointer-events:auto}
+#tt .px svg{display:block;width:36px;height:42px;margin-top:4px;overflow:visible;transform:none;transition:none}
+#tt .rope{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-2px;background:#d99a70;transform-origin:top}
+#tt .eyes{transform-origin:20px 20px;animation:pxblink 4s infinite}
+#tt .ant{animation:pxglow 1.6s ease-in-out infinite alternate}
+#tt:hover .px{animation-duration:.7s}
+#tt.pull .px svg{animation:pxtug .8s cubic-bezier(.3,.7,.3,1.4)}
+#tt.pull .rope{animation:pxrope .8s cubic-bezier(.3,.7,.3,1.4)}
+@keyframes pxswing{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes pxblink{0%,92%,100%{scale:1 1}96%{scale:1 .1}}
+@keyframes pxglow{from{opacity:.25}to{opacity:1}}
+@keyframes pxtug{0%,100%{translate:0 0}15%{translate:0 -4px}40%{translate:0 16px}}
+@keyframes pxrope{0%,100%{scale:1 1}15%{scale:1 .5}40%{scale:1 3}}
+@media(prefers-reduced-motion:reduce){#tt .px,#tt .eyes,#tt .ant{animation:none}}
+:root[data-theme="light"] #tt .px svg{transform:none}
+@media(max-width:767px){#tt .px{width:28px;margin-left:-14px}#tt .px svg{width:28px;height:32px;margin-top:2px}#tt .rope{height:5px}}
+
+/* Pixel moods: asleep in the dark, sunglasses in the light */
+#tt .shades,#tt .zz{opacity:0;transition:opacity .3s}
+:root[data-theme="light"] #tt .shades{opacity:1}
+:root:not([data-theme="light"]) #tt .eyes{animation:none;scale:1 .18}
+:root:not([data-theme="light"]) #tt .zz{opacity:1;animation:pxz 2.4s ease-in-out infinite}
+:root:not([data-theme="light"]) #tt:is(:hover,:focus-visible,.pull) .eyes{scale:1 1}
+:root:not([data-theme="light"]) #tt:is(:hover,:focus-visible,.pull) .zz{opacity:0;animation:none}
+/* the sun or moon is dragged down and comes back as the other one */
+#tt.pull>svg{animation:pxsky .8s ease-in-out}
+#tt::after{content:"";position:absolute;inset:0;border-radius:99px;pointer-events:none}
+#tt.pull::after{animation:pxring .6s .3s ease-out}
+@keyframes pxsky{0%{translate:0 0;opacity:1}38%{translate:0 18px;opacity:0}39%{translate:0 -18px;opacity:0}100%{translate:0 0;opacity:1}}
+@keyframes pxring{from{box-shadow:0 0 0 0 rgba(217,154,112,.8)}to{box-shadow:0 0 0 16px rgba(217,154,112,0)}}
+@keyframes pxz{0%{translate:0 2px;opacity:0}50%{opacity:1}100%{translate:3px -5px;opacity:0}}
+@media(prefers-reduced-motion:reduce){#tt .zz{animation:none!important}}
+
+/* Pixel: hint, drag, section reactions */
+#tt .px{touch-action:none;cursor:grab}
+#tt.drag .px{animation:none;cursor:grabbing}
+#tt .px svg,#tt .rope{transition:translate .35s cubic-bezier(.3,1.8,.5,1),scale .35s cubic-bezier(.3,1.8,.5,1)}
+#tt.drag .px svg,#tt.drag .rope{transition:none}
+#tt .pxtip{position:absolute;top:calc(100% + 58px);left:50%;translate:-50% 0;white-space:nowrap;padding:.35rem .7rem;border-radius:99px;background:#d99a70;color:#120f0b;font:600 .75rem/1.4 var(--fm,sans-serif);pointer-events:none}
+#tt .bino,#tt .mail{opacity:0;transition:opacity .3s}
+#tt.at-work .bino,#tt.at-contact .mail{opacity:1}
+#tt.at-work .look,#tt.at-work .shades,#tt.at-work .zz,#tt.at-contact .zz{display:none}
+:root:not([data-theme="light"]) #tt.at-contact .eyes{scale:1 1}
+#tt.at-contact .px{animation:pxswing .45s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#tt.at-contact .px{animation:none}}
